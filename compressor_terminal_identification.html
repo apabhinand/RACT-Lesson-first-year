@@ -1,0 +1,3002 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terminal Identification of Hermetic Compressor (Ohmmeter & Series Test Lamp) | RACT Trade Lesson</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME VARIABLES (ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================== */
+    :root {
+      --bg: #0f1318;
+      --surface: #181e26;
+      --surface-2: #222a35;
+      --text: #eef2f6;
+      --muted: #9aa6b2;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --border: #2e3846;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --font-scale: 1;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #e9eef5;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #0284c7;
+      --accent-2: #059669;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --border: #cbd5e1;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    [data-theme="projector"] {
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --surface-2: #161616;
+      --text: #ffffff;
+      --muted: #fde047;
+      --accent: #00f5d4;
+      --accent-2: #4ade80;
+      --warn: #facc15;
+      --danger: #ff595e;
+      --border: #ffffff;
+      --shadow: none;
+    }
+
+    /* ==========================================================================
+       BASE RESET & TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Malayalam", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    h1, h2, h3, h4, p {
+      margin-top: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* ==========================================================================
+       STICKY HEADER & CLASSROOM ACCESSIBILITY CONTROLS (LOCKED TEMPLATE SHELL)
+       ========================================================================== */
+    .site-header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.95rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .inst-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .lesson-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      line-height: 1.28;
+    }
+
+    @media (min-width: 640px) {
+      .lesson-title {
+        font-size: 1.6rem;
+      }
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: var(--surface-2);
+    }
+
+    .ctrl-btn {
+      background-color: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-group .ctrl-btn {
+      border: none;
+      border-radius: 0;
+    }
+
+    .btn-group .ctrl-btn + .ctrl-btn {
+      border-left: 1px solid var(--border);
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .ctrl-btn.active {
+      background-color: var(--accent);
+      color: #000000;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .font-readout {
+      padding: 0 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      min-width: 3.1rem;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       HORIZONTAL STEPPER TABS
+       ========================================================================== */
+    .stepper-nav {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+
+    .stepper-scroll {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .stepper-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--muted);
+      padding: 0.85rem 1rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       MAIN CONTENT & CARDS
+       ========================================================================== */
+    .main-content {
+      flex: 1;
+      padding: 1.5rem 0 3rem;
+    }
+
+    section.slide {
+      display: none;
+      animation: slideFade 0.25s ease-out;
+    }
+
+    section.slide.active {
+      display: block;
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-heading {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .pill-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background-color: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Callout Boxes */
+    .callout {
+      border-left: 4px solid var(--accent);
+      background-color: var(--surface-2);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .callout.warn {
+      border-left-color: var(--warn);
+    }
+
+    .callout.success {
+      border-left-color: var(--accent-2);
+    }
+
+    .callout.danger {
+      border-left-color: var(--danger);
+    }
+
+    .callout-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .callout.warn .callout-label {
+      color: var(--warn);
+    }
+
+    .callout.success .callout-label {
+      color: var(--accent-2);
+    }
+
+    .callout.danger .callout-label {
+      color: var(--danger);
+    }
+
+    .formula-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-align: center;
+      background-color: var(--surface-2);
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin: 0.85rem 0;
+    }
+
+    .styled-list {
+      margin: 0;
+      padding-left: 1.35rem;
+    }
+
+    .styled-list li {
+      margin-bottom: 0.6rem;
+    }
+
+    .styled-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Step Cards */
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: #000000;
+      font-weight: 800;
+      font-size: 0.84rem;
+      margin-right: 0.45rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background-color: var(--surface-2);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* ==========================================================================
+       SVG SCHEMATICS & ZOOMABLE FIGURES
+       ========================================================================== */
+    .figure-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+
+    .zoomable {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .zoomable:hover {
+      transform: scale(1.01);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    .enlarge-btn {
+      width: 100%;
+      margin-top: 0.6rem;
+      padding: 0.45rem 0.75rem;
+    }
+
+    .figure-caption {
+      margin-top: 0.65rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       WORKSHOP SIMULATOR STYLES (OHMMETER & SERIES TEST LAMP)
+       ========================================================================== */
+    .case-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .probe-panel {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin-top: 0.9rem;
+    }
+
+    @media (min-width: 640px) {
+      .probe-panel {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .probe-box {
+      background-color: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .probe-btn-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.45rem;
+      margin-top: 0.5rem;
+    }
+
+    .probe-btn-red.active {
+      background-color: #ef4444;
+      color: #ffffff;
+      border-color: #ef4444;
+    }
+
+    .probe-btn-black.active {
+      background-color: #38bdf8;
+      color: #000000;
+      border-color: #38bdf8;
+    }
+
+    .pin-hotspot {
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .pin-hotspot:hover {
+      opacity: 0.82;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+      margin-top: 0.65rem;
+    }
+
+    @media (min-width: 640px) {
+      .report-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .report-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .report-field label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .report-field select {
+      width: 100%;
+      background-color: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.6rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    @keyframes flowDash {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+
+    .flow-active {
+      stroke-dasharray: 8, 4;
+      animation: flowDash 0.65s linear infinite;
+    }
+
+    /* ==========================================================================
+       QUIZ & ORAL VIVA STYLES
+       ========================================================================== */
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      background-color: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 0.94rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--accent);
+    }
+
+    .quiz-opt.correct {
+      background-color: rgba(52, 211, 153, 0.22);
+      border-color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    .quiz-opt.wrong {
+      background-color: rgba(248, 113, 113, 0.22);
+      border-color: var(--danger);
+    }
+
+    .quiz-feedback {
+      margin-top: 0.65rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.6rem 0.85rem;
+      border-radius: 8px;
+      background-color: var(--surface-2);
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .viva-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin-top: 0.85rem;
+    }
+
+    @media (min-width: 768px) {
+      .viva-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .viva-card {
+      background-color: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .viva-answer {
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.9rem;
+      color: var(--accent-2);
+      display: none;
+    }
+
+    .viva-answer.open {
+      display: block;
+    }
+
+    .readiness-bar-wrap {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background-color: var(--surface-2);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    .readiness-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.3s ease;
+    }
+
+    /* ==========================================================================
+       BOTTOM NAVIGATION FOOTER
+       ========================================================================== */
+    .bottom-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .page-indicator {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       CLICK-TO-ZOOM LIGHTBOX MODAL
+       ========================================================================== */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0.75rem;
+    }
+
+    .lightbox-modal.open {
+      display: flex;
+    }
+
+    .lightbox-topbar {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      background-color: #111827;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 0.6rem 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      color: #ffffff;
+    }
+
+    .lightbox-viewport {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0.75rem 0;
+    }
+
+    .lightbox-stage {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+      transform-origin: center center;
+    }
+
+    .lightbox-caption-bar {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      background-color: #111827;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 0.7rem 1rem;
+      text-align: center;
+      color: #f8fafc;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .lb-btn {
+      background-color: #1e293b;
+      color: #ffffff;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lb-btn:hover {
+      background-color: #334155;
+    }
+
+    .lb-btn.close {
+      background-color: #e11d48;
+      border-color: #fb7185;
+    }
+
+    .lb-btn.close:hover {
+      background-color: #be123c;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP HEADER & CLASSROOM ACCESSIBILITY CONTROLS (LOCKED TEMPLATE SHELL)
+       ======================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container">
+      <div class="inst-badge"
+           data-en="RACT TRADE · OUTCOME NO: 22 · LESSON NO: 03"
+           data-ml="RACT ട്രേഡ് · ഔട്ട്കം നമ്പർ: 22 · പാഠം നമ്പർ: 03">
+        RACT TRADE · OUTCOME NO: 22 · LESSON NO: 03
+      </div>
+      <h1 class="lesson-title"
+          data-en="Terminal Identification of Hermetic Compressor (Ohmmeter &amp; Series Test Lamp)"
+          data-ml="ഹെർമെറ്റിക് കംപ്രസ്സറിന്റെ ടെർമിനൽ തിരിച്ചറിയൽ (ഓംമീറ്ററും സീരീസ് ടെസ്റ്റ് ലാമ്പും)">
+        Terminal Identification of Hermetic Compressor (Ohmmeter &amp; Series Test Lamp)
+      </h1>
+
+      <div class="controls-bar">
+        <!-- Bilingual Toggle -->
+        <div class="btn-group" role="group" aria-label="Language Switcher">
+          <button id="lang-en" type="button" class="ctrl-btn active" onclick="setLang('en')">English</button>
+          <button id="lang-ml" type="button" class="ctrl-btn" onclick="setLang('ml')">മലയാളം</button>
+        </div>
+
+        <!-- Theme Selector -->
+        <select id="theme-select" class="ctrl-btn" aria-label="Theme Selector" onchange="setTheme(this.value)">
+          <option value="dark">Theme: Dark</option>
+          <option value="light">Theme: Light</option>
+          <option value="projector">Theme: Projector (Smartboard)</option>
+        </select>
+
+        <!-- Font Size Scaler -->
+        <div class="btn-group" role="group" aria-label="Font Size Controls">
+          <button type="button" class="ctrl-btn" onclick="changeFont(-0.08)" title="Decrease Font">A−</button>
+          <span id="font-label" class="font-readout">100%</span>
+          <button type="button" class="ctrl-btn" onclick="changeFont(0.08)" title="Increase Font">A+</button>
+        </div>
+
+        <!-- Full-Screen Presentation Mode -->
+        <button id="present-btn" type="button" class="ctrl-btn" onclick="toggleFullscreen()">
+          ▶ Present
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       STICKY 6-TAB PROGRESSIVE STEPPER NAVIGATION
+       ======================================================================== -->
+  <nav class="stepper-nav" id="stepper-nav" aria-label="Lesson Sections">
+    <div class="container">
+      <div class="stepper-scroll" id="tab-bar">
+        <button type="button" class="tab-btn active" onclick="showTab(0)"
+                data-en="01 Objectives &amp; Motor Basics" data-ml="01 ലക്ഷ്യങ്ങളും മോട്ടോർ ഘടനയും">
+          01 Objectives &amp; Motor Basics
+        </button>
+        <button type="button" class="tab-btn" onclick="showTab(1)"
+                data-en="02 Ohmmeter Method" data-ml="02 ഓംമീറ്റർ രീതി">
+          02 Ohmmeter Method
+        </button>
+        <button type="button" class="tab-btn" onclick="showTab(2)"
+                data-en="03 Series Test Lamp Method" data-ml="03 സീരീസ് ടെസ്റ്റ് ലാമ്പ് രീതി">
+          03 Series Test Lamp Method
+        </button>
+        <button type="button" class="tab-btn" onclick="showTab(3)"
+                data-en="04 Faults &amp; Workshop Safety" data-ml="04 തകരാറുകളും സുരക്ഷയും">
+          04 Faults &amp; Workshop Safety
+        </button>
+        <button type="button" class="tab-btn" onclick="showTab(4)"
+                data-en="05 Interactive Workshop Simulator" data-ml="05 ഇന്ററാക്ടീവ് വർക്ക്ഷോപ്പ് സിമുലേറ്റർ">
+          05 Interactive Workshop Simulator
+        </button>
+        <button type="button" class="tab-btn" onclick="showTab(5)"
+                data-en="06 Self-Check &amp; Viva" data-ml="06 സെൽഫ്-ചെക്ക് &amp; വൈവ">
+          06 Self-Check &amp; Viva
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       MAIN LESSON CONTENT AREA
+       ======================================================================== -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- ====================================================================
+           SECTION 01: OBJECTIVES & INTERNAL MOTOR CONSTRUCTION
+           ==================================================================== -->
+      <section class="slide active" id="t1">
+        <h2 class="section-heading"
+            data-en="01. Objectives &amp; Internal Motor Basics"
+            data-ml="01. പഠന ലക്ഷ്യങ്ങളും മോട്ടോർ ഘടനയും">
+          01. Objectives &amp; Internal Motor Basics
+        </h2>
+
+        <!-- Learning Objectives Card -->
+        <div class="card">
+          <div class="card-title">
+            <span data-en="Learning Objectives (RACT Trade · Practical &amp; Theory)"
+                  data-ml="പഠന ലക്ഷ്യങ്ങൾ (RACT ട്രേഡ് · പ്രാക്ടിക്കൽ &amp; തിയറി)">
+              Learning Objectives (RACT Trade · Practical &amp; Theory)
+            </span>
+            <span class="pill-tag">Single-Phase Hermetic Motor</span>
+          </div>
+          <p style="margin-bottom:0.65rem; font-weight:600;"
+             data-en="At the end of this lesson, the trainee shall be able to:"
+             data-ml="ഈ പാഠം പൂർത്തിയാകുമ്പോൾ ട്രെയിനിക്ക് താഴെ പറയുന്നവ ചെയ്യാൻ സാധിക്കും:">
+            At the end of this lesson, the trainee shall be able to:
+          </p>
+          <ol class="styled-list">
+            <li data-en="Explain the internal stator winding arrangement (Running, Starting, and Common junction) of a single-phase hermetic compressor."
+                data-ml="സിംഗിൾ-ഫേസ് ഹെർമെറ്റിക് കംപ്രസ്സറിന്റെ ആന്തരിക വൈൻഡിംഗ് ഘടന (റണ്ണിംഗ്, സ്റ്റാർട്ടിംഗ്, കോമൺ ജംഗ്ഷൻ) വിശദീകരിക്കുക.">
+              Explain the internal stator winding arrangement (Running, Starting, and Common junction) of a single-phase hermetic compressor.
+            </li>
+            <li data-en="Identify Common (C), Running (R), and Starting (S) fusite terminals accurately using a Digital Multimeter (Ohmmeter)."
+                data-ml="ഡിജിറ്റൽ മൾട്ടിമീറ്റർ (ഓംമീറ്റർ) ഉപയോഗിച്ച് കോമൺ (C), റണ്ണിംഗ് (R), സ്റ്റാർട്ടിംഗ് (S) ടെർമിനലുകൾ കൃത്യമായി തിരിച്ചറിയുക.">
+              Identify Common (C), Running (R), and Starting (S) fusite terminals accurately using a Digital Multimeter (Ohmmeter).
+            </li>
+            <li data-en="Identify C, R, and S terminals using a 230V AC Series Test Lamp by comparing bulb brightness levels."
+                data-ml="230V AC സീരീസ് ടെസ്റ്റ് ലാമ്പിലെ ബൾബിന്റെ പ്രകാശവ്യത്യാസം നിരീക്ഷിച്ച് C, R, S ടെർമിനലുകൾ തിരിച്ചറിയുക.">
+              Identify C, R, and S terminals using a 230V AC Series Test Lamp by comparing bulb brightness levels.
+            </li>
+            <li data-en="Diagnose body ground faults, open windings, and shorted turns while observing workshop safety precautions."
+                data-ml="വർക്ക്ഷോപ്പ് സുരക്ഷാ നിയമങ്ങൾ പാലിച്ചുകൊണ്ട് ബോഡി ഗ്രൗണ്ട് തകരാറുകൾ, ഓപ്പൺ വൈൻഡിംഗുകൾ, ഷോർട്ട് സർക്യൂട്ടുകൾ എന്നിവ കണ്ടെത്തുക.">
+              Diagnose body ground faults, open windings, and shorted turns while observing workshop safety precautions.
+            </li>
+          </ol>
+        </div>
+
+        <!-- Internal Stator Windings Grid -->
+        <div class="grid-3">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-title">
+              <span data-en="1. Running (Main) Winding" data-ml="1. റണ്ണിംഗ് (മെയിൻ) വൈൻഡിംഗ്">1. Running (Main) Winding</span>
+              <span class="pill-tag" style="color:var(--accent);">Low Ω</span>
+            </div>
+            <p style="margin-bottom:0; font-size:0.93rem;"
+               data-en="Wound deep inside the stator slots using thick-gauge enamelled copper wire with more turns. Because of the larger wire cross-section, it has LOW electrical resistance (e.g., 2 Ω – 15 Ω) and carries continuous running current."
+               data-ml="കട്ടിയുള്ള ചെമ്പുകമ്പി (Thick gauge copper wire) ഉപയോഗിച്ച് കൂടുതൽ ചുറ്റുകളോടെ സ്റ്റേറ്ററിനുള്ളിൽ നിർമ്മിച്ചിരിക്കുന്നു. കമ്പിക്ക് കട്ടി കൂടുതലായതിനാൽ ഇതിന് കുറഞ്ഞ പ്രതിരോധം (Low Resistance) മാത്രമേ ഉള്ളൂ.">
+              Wound deep inside the stator slots using <strong>thick-gauge enamelled copper wire</strong> with more turns. Because of the larger wire cross-section, it has <strong>LOW electrical resistance</strong> (e.g., 2 Ω – 15 Ω) and carries continuous running current.
+            </p>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-title">
+              <span data-en="2. Starting (Aux) Winding" data-ml="2. സ്റ്റാർട്ടിംഗ് വൈൻഡിംഗ്">2. Starting (Aux) Winding</span>
+              <span class="pill-tag" style="color:var(--accent-2);">High Ω</span>
+            </div>
+            <p style="margin-bottom:0; font-size:0.93rem;"
+               data-en="Wound using thinner-gauge copper wire with fewer turns, displaced 90° electrically from the Run winding. Because of the thinner wire, it has HIGHER electrical resistance (e.g., 5 Ω – 35 Ω) and creates phase split for starting torque."
+               data-ml="നേർത്ത ചെമ്പുകമ്പി (Thin gauge copper wire) ഉപയോഗിച്ച് റൺ വൈൻഡിംഗിൽ നിന്ന് 90° കോണളവിൽ ഘടിപ്പിച്ചിരിക്കുന്നു. കമ്പിക്ക് കട്ടി കുറവായതിനാൽ ഇതിന് ഉയർന്ന പ്രതിരോധം (High Resistance) ഉണ്ടായിരിക്കും.">
+              Wound using <strong>thinner-gauge copper wire</strong> with fewer turns, displaced 90° electrically from the Run winding. Because of the thinner wire, it has <strong>HIGHER electrical resistance</strong> (e.g., 5 Ω – 35 Ω) and creates phase split for starting torque.
+            </p>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-title">
+              <span data-en="3. Common (C) Junction" data-ml="3. കോമൺ (C) ജംഗ്ഷൻ">3. Common (C) Junction</span>
+              <span class="pill-tag" style="color:var(--warn);">Junction</span>
+            </div>
+            <p style="margin-bottom:0; font-size:0.93rem;"
+               data-en="One end of the Running winding and one end of the Starting winding are joined together inside the motor shell and brought out to a single glass-insulated fusite pin called Common (C)."
+               data-ml="റണ്ണിംഗ് വൈൻഡിംഗിന്റെ ഒരറ്റവും സ്റ്റാർട്ടിംഗ് വൈൻഡിംഗിന്റെ ഒരറ്റവും മോട്ടോറിനുള്ളിൽ വെച്ച് പരസ്പരം യോജിപ്പിച്ച് പുറത്തേക്ക് എടുത്തിരിക്കുന്ന ടെർമിനലാണ് കോമൺ (C).">
+              One end of the Running winding and one end of the Starting winding are joined together inside the motor shell and brought out to a single glass-insulated fusite pin called <strong>Common (C)</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Fundamental Resistance Law & CAD Diagram -->
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-title">
+            <span data-en="Internal Winding Schematic &amp; Series Resistance Law"
+                  data-ml="ആന്തരിക വൈൻഡിംഗ് ഘടനയും പ്രതിരോധ നിയമവും">
+              Internal Winding Schematic &amp; Series Resistance Law
+            </span>
+            <span class="pill-tag">R(S–R) = R(C–R) + R(C–S)</span>
+          </div>
+
+          <div class="formula-box"
+               data-en="R(C–R) [Lowest]  &lt;  R(C–S) [Medium]  &lt;  R(S–R) = R(C–R) + R(C–S) [Highest]"
+               data-ml="R(C–R) [ഏറ്റവും കുറവ്]  &lt;  R(C–S) [ഇടത്തരം]  &lt;  R(S–R) = R(C–R) + R(C–S) [ഏറ്റവും കൂടുതൽ]">
+            R(C–R) [Lowest]  &lt;  R(C–S) [Medium]  &lt;  R(S–R) = R(C–R) + R(C–S) [Highest]
+          </div>
+
+          <figure class="figure-box" style="margin-bottom:0; box-shadow:none; padding:0.75rem;">
+            <div>
+              <svg viewBox="0 0 740 275"
+                   class="zoomable"
+                   role="img"
+                   aria-label="Internal Stator Windings and Glass-to-Metal Fusite Terminal Pins of Hermetic Compressor"
+                   data-caption-en="Fig 1.1: Hermetic Compressor Internal Motor Windings — Showing Common (C) Internal Junction, Thick-Wire Run Winding, Thin-Wire Start Winding &amp; Fusite Pins"
+                   data-caption-ml="ചിത്രം 1.1: ഹെർമെറ്റിക് കംപ്രസ്സറിന്റെ ആന്തരിക മോട്ടോർ വൈൻഡിംഗുകൾ — കോമൺ (C) ജംഗ്ഷൻ, റൺ വൈൻഡിംഗ്, സ്റ്റാർട്ട് വൈൻഡിംഗ്, ഫ്യൂസൈറ്റ് പിന്നുകൾ">
+                <rect width="740" height="275" rx="8" fill="#131820" />
+                <text x="370" y="24" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle" letter-spacing="0.06em">
+                  INTERNAL WINDING CONSTRUCTION OF 1-PHASE HERMETIC COMPRESSOR
+                </text>
+
+                <!-- Welded Steel Dome Outline -->
+                <rect x="34" y="42" width="380" height="212" rx="42" fill="#1b222c" stroke="#94a3b8" stroke-width="2.5" />
+                <text x="125" y="65" fill="#94a3b8" font-size="10.5" font-weight="bold" text-anchor="middle">WELDED STEEL DOME</text>
+
+                <!-- Internal Common Junction Node -->
+                <circle cx="145" cy="148" r="8" fill="#fbbf24" />
+                <text x="135" y="136" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="end">Internal C</text>
+                <text x="135" y="149" fill="#fbbf24" font-size="9.5" text-anchor="end">Junction</text>
+
+                <!-- Wire from Internal C Junction to Pin C -->
+                <line x1="145" y1="148" x2="215" y2="96" stroke="#fbbf24" stroke-width="3" />
+                <line x1="215" y1="96" x2="352" y2="96" stroke="#fbbf24" stroke-width="3.5" />
+
+                <!-- Run Winding Coil (Thick Wire, Lower Resistance) -->
+                <path d="M 145 148 L 165 196 L 178 184 L 190 208 L 202 184 L 214 208 L 226 184 L 238 196 L 352 196"
+                      fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linejoin="round" />
+                <text x="206" y="226" fill="#38bdf8" font-size="10.5" font-weight="bold" text-anchor="middle">RUN WINDING (Main)</text>
+                <text x="206" y="240" fill="#cbd5e1" font-size="9.5" text-anchor="middle">Thick Cu Wire · Low Ω</text>
+
+                <!-- Start Winding Coil (Thin Wire, Higher Resistance) -->
+                <path d="M 145 148 L 185 148 L 194 138 L 203 158 L 212 138 L 221 158 L 230 138 L 239 158 L 248 148 L 352 148"
+                      fill="none" stroke="#34d399" stroke-width="2.2" stroke-linejoin="round" />
+                <text x="255" y="126" fill="#34d399" font-size="10.5" font-weight="bold" text-anchor="middle">START WINDING (Aux)</text>
+                <text x="255" y="138" fill="#cbd5e1" font-size="9.5" text-anchor="middle">Thin Cu Wire · High Ω</text>
+
+                <!-- Glass-to-Metal Fusite Terminal Block on Right Wall -->
+                <rect x="344" y="74" width="22" height="144" rx="5" fill="#0f172a" stroke="#e2e8f0" stroke-width="2" />
+                <text x="355" y="65" fill="#e2e8f0" font-size="9.5" font-weight="bold" text-anchor="middle">FUSITE</text>
+
+                <!-- External Terminal Pins C, S, R -->
+                <line x1="366" y1="96" x2="404" y2="96" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round" />
+                <circle cx="404" cy="96" r="11" fill="#fbbf24" />
+                <text x="404" y="100" fill="#000" font-size="12" font-weight="bold" text-anchor="middle">C</text>
+
+                <line x1="366" y1="148" x2="404" y2="148" stroke="#34d399" stroke-width="4.5" stroke-linecap="round" />
+                <circle cx="404" cy="148" r="11" fill="#34d399" />
+                <text x="404" y="152" fill="#000" font-size="12" font-weight="bold" text-anchor="middle">S</text>
+
+                <line x1="366" y1="196" x2="404" y2="196" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" />
+                <circle cx="404" cy="196" r="11" fill="#38bdf8" />
+                <text x="404" y="200" fill="#000" font-size="12" font-weight="bold" text-anchor="middle">R</text>
+
+                <!-- Right Summary Box -->
+                <rect x="442" y="48" width="268" height="200" rx="8" fill="#181e26" stroke="#334155" stroke-width="1.5" />
+                <text x="576" y="72" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">WHY S–R HAS HIGHEST RESISTANCE</text>
+                <line x1="458" y1="82" x2="694" y2="82" stroke="#334155" stroke-width="1" />
+                <text x="458" y="104" fill="#eef2f6" font-size="10.5">1. Between C &amp; R: Only Run coil</text>
+                <text x="472" y="119" fill="#38bdf8" font-size="10" font-weight="bold">→ Lowest Resistance (e.g. 2.5 Ω)</text>
+                <text x="458" y="144" fill="#eef2f6" font-size="10.5">2. Between C &amp; S: Only Start coil</text>
+                <text x="472" y="159" fill="#34d399" font-size="10" font-weight="bold">→ Medium Resistance (e.g. 6.0 Ω)</text>
+                <text x="458" y="184" fill="#eef2f6" font-size="10.5">3. Between S &amp; R: Both in SERIES</text>
+                <text x="472" y="199" fill="#fbbf24" font-size="10" font-weight="bold">→ Highest = 2.5 + 6.0 = 8.5 Ω</text>
+                <text x="576" y="232" fill="#9aa6b2" font-size="9.5" text-anchor="middle">Glass insulators isolate pins from shell</text>
+              </svg>
+              <button type="button" class="ctrl-btn enlarge-btn" onclick="openLightboxFromCard(this)">
+                <span>🔍</span>
+                <span data-en="Enlarge Winding Diagram" data-ml="ചിത്രം വലുതാക്കുക">Enlarge Winding Diagram</span>
+              </button>
+            </div>
+            <figcaption class="figure-caption"
+                        data-en="Fig 1.1: Hermetic Compressor Internal Motor Windings — Showing Common (C) Internal Junction, Thick-Wire Run Winding, Thin-Wire Start Winding &amp; Fusite Pins"
+                        data-ml="ചിത്രം 1.1: ഹെർമെറ്റിക് കംപ്രസ്സറിന്റെ ആന്തരിക മോട്ടോർ വൈൻഡിംഗുകൾ — കോമൺ (C) ജംഗ്ഷൻ, റൺ വൈൻഡിംഗ്, സ്റ്റാർട്ട് വൈൻഡിംഗ്, ഫ്യൂസൈറ്റ് പിന്നുകൾ">
+              Fig 1.1: Hermetic Compressor Internal Motor Windings — Showing Common (C) Internal Junction, Thick-Wire Run Winding, Thin-Wire Start Winding &amp; Fusite Pins
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 02: OHMMETER METHOD (STEP-BY-STEP)
+           ==================================================================== -->
+      <section class="slide" id="t2">
+        <h2 class="section-heading"
+            data-en="02. Terminal Identification Using Ohmmeter (Multimeter)"
+            data-ml="02. ഓംമീറ്റർ (മൾട്ടിമീറ്റർ) ഉപയോഗിച്ച് ടെർമിനലുകൾ തിരിച്ചറിയുന്ന വിധം">
+          02. Terminal Identification Using Ohmmeter (Multimeter)
+        </h2>
+
+        <p style="margin-bottom:1rem;"
+           data-en="The Digital Multimeter (set to the lowest resistance range, 200 Ω, or continuity mode) is the safest, most accurate workshop instrument for identifying hermetic compressor terminals—especially on fractional-horsepower domestic compressors where winding resistance is high."
+           data-ml="ചെറിയ ഹോഴ്സ് പവർ ഉള്ള ഫ്രിഡ്ജ് കംപ്രസ്സറുകൾ ഉൾപ്പെടെ എല്ലാ ഹെർമെറ്റിക് കംപ്രസ്സറുകളുടെയും ടെർമിനലുകൾ ഏറ്റവും സുരക്ഷിതമായും കൃത്യമായും തിരിച്ചറിയാൻ ഡിജിറ്റൽ മൾട്ടിമീറ്റർ (200 Ω റെയ്ഞ്ച്) ഉപയോഗിക്കുന്നു.">
+          The <strong>Digital Multimeter</strong> (set to the lowest resistance range, <strong>200 Ω</strong>, or continuity mode) is the safest, most accurate workshop instrument for identifying hermetic compressor terminals—especially on fractional-horsepower domestic compressors where winding resistance is high.
+        </p>
+
+        <!-- Progressive 5-Step Procedure -->
+        <div class="card">
+          <div class="card-title">
+            <span data-en="Progressive 5-Step Ohmmeter Workshop Procedure"
+                  data-ml="ഓംമീറ്റർ പരിശോധനയുടെ 5 ഘട്ടങ്ങൾ">
+              Progressive 5-Step Ohmmeter Workshop Procedure
+            </span>
+            <span class="pill-tag">Range: 200 Ω</span>
+          </div>
+
+          <ul class="styled-list" style="list-style:none; padding-left:0;">
+            <li style="margin-bottom:0.85rem;">
+              <span class="step-badge">1</span>
+              <strong data-en="Preparation &amp; Zero-Ohm Check:" data-ml="തയ്യാറെടുപ്പും മീറ്റർ പരിശോധനയും:">Preparation &amp; Zero-Ohm Check:</strong>
+              <span data-en="Disconnect power, safely discharge any start/run capacitors using a 15 kΩ–20 kΩ bleed resistor, remove the terminal box cover, OLP, and relay. Touch the Red and Black meter probes together to verify ~0.0 Ω lead resistance, and scrape a small spot of paint off the copper suction stub for a clean ground point."
+                    data-ml="വൈദ്യുതി ബന്ധം വിച്ഛേദിച്ച് കപ്പാസിറ്ററുകൾ ഡിസ്ചാർജ് ചെയ്ത ശേഷം ടെർമിനൽ കവർ, OLP, റിലേ എന്നിവ മാറ്റുക. മീറ്റർ പ്രോബുകൾ തമ്മിൽ തൊട്ടുനോക്കി 0.0 Ω ഉറപ്പുവരുത്തുകയും സക്ഷൻ പൈപ്പിലെ പെയിന്റ് അല്പം ചുരണ്ടി വൃത്തിയാക്കുകയും ചെയ്യുക.">
+                Disconnect power, safely discharge any start/run capacitors using a 15 kΩ–20 kΩ bleed resistor, remove the terminal box cover, OLP, and relay. Touch the Red and Black meter probes together to verify ~0.0 Ω lead resistance, and scrape a small spot of paint off the copper suction stub for a clean ground point.
+              </span>
+            </li>
+
+            <li style="margin-bottom:0.85rem;">
+              <span class="step-badge">2</span>
+              <strong data-en="Body Ground / Insulation Test (Mandatory First Electrical Check):" data-ml="ബോഡി ഗ്രൗണ്ട് പരിശോധന (ആദ്യം ചെയ്യേണ്ട പരിശോധന):">Body Ground / Insulation Test (Mandatory First Electrical Check):</strong>
+              <span data-en="Hold one probe firmly on the bare copper suction line (Ground) and touch the other probe to Pin 1, Pin 2, and Pin 3 individually. All three pins MUST read OL (Over Limit / infinite resistance). If any pin shows a numeric ohm reading or continuity beep, the winding is grounded—condemn the compressor immediately."
+                    data-ml="ഒരു പ്രോബ് വൃത്തിയാക്കിയ സക്ഷൻ പൈപ്പിലും (Ground) മറ്റേ പ്രോബ് മൂന്ന് പിന്നുകളിലും (Pin 1, 2, 3) ഓരോന്നായി തൊട്ടുനോക്കുക. മൂന്ന് പിന്നുകളിലും OL (അനന്തമായ പ്രതിരോധം) കാണിക്കണം. ഏതെങ്കിലും പിന്നിൽ സംഖ്യയോ ബസർ ശബ്ദമോ വന്നാൽ കംപ്രസ്സർ ബോഡി എർത്ത് (Grounded) ആയിട്ടുണ്ട്.">
+                Hold one probe firmly on the bare copper suction line (Ground) and touch the other probe to Pin 1, Pin 2, and Pin 3 individually. All three pins <strong>MUST read OL</strong> (Over Limit / infinite resistance). If any pin shows a numeric ohm reading or continuity beep, the winding is grounded—condemn the compressor immediately.
+              </span>
+            </li>
+
+            <li style="margin-bottom:0.85rem;">
+              <span class="step-badge">3</span>
+              <strong data-en="Measure &amp; Record All Three Pin Pairs:" data-ml="മൂന്ന് ജോഡി പിന്നുകളുടെയും പ്രതിരോധം അളക്കുക:">Measure &amp; Record All Three Pin Pairs:</strong>
+              <span data-en="Measure resistance between (Pin 1 – Pin 2), (Pin 2 – Pin 3), and (Pin 1 – Pin 3). Write down all three ohm readings."
+                    data-ml="(Pin 1 – Pin 2), (Pin 2 – Pin 3), (Pin 1 – Pin 3) എന്നിങ്ങനെ മൂന്ന് ജോഡി പിന്നുകൾക്കിടയിലുള്ള പ്രതിരോധം അളന്ന് രേഖപ്പെടുത്തുക.">
+                Measure resistance between <strong>(Pin 1 – Pin 2)</strong>, <strong>(Pin 2 – Pin 3)</strong>, and <strong>(Pin 1 – Pin 3)</strong>. Write down all three ohm readings.
+              </span>
+            </li>
+
+            <li style="margin-bottom:0.85rem;">
+              <span class="step-badge">4</span>
+              <strong data-en="Identify Common (C) from the Highest Reading:" data-ml="ഏറ്റവും ഉയർന്ന റീഡിംഗിൽ നിന്ന് കോമൺ (C) കണ്ടെത്തുക:">Identify Common (C) from the Highest Reading:</strong>
+              <span data-en="Locate the pair with the HIGHEST resistance. This pair measures Start and Run windings connected in series (S–R). The remaining third pin opposite this pair is always COMMON (C)."
+                    data-ml="ഏറ്റവും ഉയർന്ന പ്രതിരോധം ലഭിച്ച ജോഡി കണ്ടെത്തുക. ഇത് സ്റ്റാർട്ട്, റൺ വൈൻഡിംഗുകളെ സീരീസായി (S–R) അളക്കുന്നതാണ്. ഈ ജോഡിക്ക് എതിർവശത്തുള്ള മൂന്നാമത്തെ പിൻ എപ്പോഴും കോമൺ (C) ആയിരിക്കും.">
+                Locate the pair with the <strong>HIGHEST resistance</strong>. This pair measures Start and Run windings connected in series (S–R). The <strong>remaining third pin</strong> opposite this pair is always <strong>COMMON (C)</strong>.
+              </span>
+            </li>
+
+            <li style="margin-bottom:0;">
+              <span class="step-badge">5</span>
+              <strong data-en="Identify Running (R) and Starting (S) from Common (C):" data-ml="കോമൺ (C)-ൽ നിന്ന് R, S എന്നിവ വേർതിരിക്കുക:">Identify Running (R) and Starting (S) from Common (C):</strong>
+              <span data-en="Keep one probe on Common (C) and measure to the other two pins. The pin giving the LOWER resistance is RUNNING (R), and the pin giving the HIGHER resistance is STARTING (S). Confirm that R(C–R) + R(C–S) = R(S–R)."
+                    data-ml="ഒരു പ്രോബ് കോമൺ (C)-ൽ വെച്ചുകൊണ്ട് മറ്റ് രണ്ട് പിന്നുകളിലേക്കും അളക്കുക. കുറഞ്ഞ പ്രതിരോധം കാണിക്കുന്ന പിൻ റണ്ണിംഗ് (R)-ഉം, കൂടിയ പ്രതിരോധം കാണിക്കുന്ന പിൻ സ്റ്റാർട്ടിംഗ് (S)-ഉം ആണ്. R(C–R) + R(C–S) = R(S–R) ആണെന്ന് ഉറപ്പുവരുത്തുക.">
+                Keep one probe on Common (C) and measure to the other two pins. The pin giving the <strong>LOWER resistance is RUNNING (R)</strong>, and the pin giving the <strong>HIGHER resistance is STARTING (S)</strong>. Confirm that <strong>R(C–R) + R(C–S) = R(S–R)</strong>.
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Worked Example Table + Zoomable Pinout Diagram -->
+        <div class="grid-2" style="margin-bottom:0;">
+          <div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-en="Measured Pair" data-ml="അളന്ന ജോഡി">Measured Pair</th>
+                    <th data-en="Meter Reading" data-ml="മീറ്റർ റീഡിംഗ്">Meter Reading</th>
+                    <th data-en="Workshop Deduction" data-ml="കണ്ടെത്തൽ">Workshop Deduction</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight:700;">Pin 1 – Pin 2</td>
+                    <td style="font-family:monospace; font-weight:800; color:var(--warn);">8.5 Ω (Highest)</td>
+                    <td data-en="Pair is S–R → Opposite Pin 3 is Common (C)"
+                        data-ml="ഇത് S–R ആണ് → എതിർവശത്തുള്ള Pin 3 കോമൺ (C)">
+                      Pair is S–R → Opposite <strong>Pin 3 is Common (C)</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:700;">Pin 3 (C) – Pin 1</td>
+                    <td style="font-family:monospace; font-weight:800; color:var(--accent);">2.5 Ω (Lowest)</td>
+                    <td data-en="Lower Ω from C → Pin 1 is Running (R)"
+                        data-ml="C-യിൽ നിന്ന് കുറഞ്ഞ Ω → Pin 1 റണ്ണിംഗ് (R)">
+                      Lower Ω from C → <strong>Pin 1 is Running (R)</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:700;">Pin 3 (C) – Pin 2</td>
+                    <td style="font-family:monospace; font-weight:800; color:var(--accent-2);">6.0 Ω (Medium)</td>
+                    <td data-en="Higher Ω from C → Pin 2 is Starting (S)"
+                        data-ml="C-യിൽ നിന്ന് കൂടിയ Ω → Pin 2 സ്റ്റാർട്ടിംഗ് (S)">
+                      Higher Ω from C → <strong>Pin 2 is Starting (S)</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:700;">Pin 1, 2, 3 – Body</td>
+                    <td style="font-family:monospace; font-weight:800; color:var(--accent-2);">OL (All 3)</td>
+                    <td data-en="No ground continuity → Insulation Healthy"
+                        data-ml="ഗ്രൗണ്ട് കണ്ടിന്യൂറ്റി ഇല്ല → ഇൻസുലേഷൻ നല്ലത്">
+                      No ground continuity → <strong>Insulation Healthy</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout" style="margin-bottom:0;">
+              <div class="callout-label"
+                   data-en="TIP · PIN TRIANGLE ORIENTATIONS"
+                   data-ml="ശ്രദ്ധിക്കുക · പിൻ ത്രികോണത്തിന്റെ ആകൃതി">
+                TIP · PIN TRIANGLE ORIENTATIONS
+              </div>
+              <p style="margin-bottom:0; font-size:0.92rem;"
+                 data-en="Depending on the manufacturer (Tecumseh, Emerson/Copeland, LG, Danfoss), the 3 fusite pins may form an upright triangle (C at top) or an inverted triangle (C at bottom). Never guess by position alone—always verify with an ohmmeter!"
+                 data-ml="നിർമ്മാതാക്കൾക്കനുസരിച്ച് (Tecumseh, Copeland, LG, Danfoss) ടെർമിനൽ പിന്നുകൾ മുകളിലേക്കോ താഴേക്കോ തിരിഞ്ഞ ത്രികോണാകൃതിയിലാകാം. സ്ഥാനം നോക്കി ഊഹിക്കാതെ എപ്പോഴും മീറ്റർ ഉപയോഗിച്ച് പരിശോധിക്കുക.">
+                Depending on the manufacturer (Tecumseh, Emerson/Copeland, LG, Danfoss), the 3 fusite pins may form an <strong>upright triangle (C at top)</strong> or an <strong>inverted triangle (C at bottom)</strong>. Never guess by position alone—always verify with an ohmmeter!
+              </p>
+            </div>
+          </div>
+
+          <figure class="figure-box" style="margin-bottom:0;">
+            <div>
+              <svg viewBox="0 0 440 285"
+                   class="zoomable"
+                   role="img"
+                   aria-label="Ohmmeter Terminal Identification Triangle and Fusite Pin Layouts"
+                   data-caption-en="Fig 2.1: Ohmmeter Deduction Triangle &amp; Upright vs. Inverted Fusite Pin Layouts on Hermetic Compressors"
+                   data-caption-ml="ചിത്രം 2.1: ഓംമീറ്റർ പരിശോധന ത്രികോണവും വിവിധ കംപ്രസ്സറുകളിലെ പിൻ ക്രമീകരണവും">
+                <rect width="440" height="285" fill="#131820" />
+                <text x="220" y="24" fill="#38bdf8" font-size="11.5" font-weight="bold" text-anchor="middle">OHMMETER DEDUCTION &amp; PIN LAYOUTS</text>
+
+                <!-- Left: Upright Triangle -->
+                <rect x="24" y="42" width="186" height="175" rx="8" fill="#181e26" stroke="#334155" stroke-width="1.5" />
+                <text x="117" y="62" fill="#e2e8f0" font-size="10" font-weight="bold" text-anchor="middle">UPRIGHT TRIANGLE</text>
+                <circle cx="117" cy="132" r="56" fill="#131820" stroke="#64748b" stroke-width="1.5" />
+
+                <line x1="117" y1="98" x2="86" y2="154" stroke="#38bdf8" stroke-width="2.5" />
+                <line x1="117" y1="98" x2="148" y2="154" stroke="#34d399" stroke-width="2.5" />
+                <line x1="86" y1="154" x2="148" y2="154" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="3,2" />
+
+                <circle cx="117" cy="98" r="11" fill="#fbbf24" />
+                <text x="117" y="102" fill="#000" font-size="11" font-weight="bold" text-anchor="middle">C</text>
+
+                <circle cx="86" cy="154" r="11" fill="#38bdf8" />
+                <text x="86" y="158" fill="#000" font-size="11" font-weight="bold" text-anchor="middle">R</text>
+
+                <circle cx="148" cy="154" r="11" fill="#34d399" />
+                <text x="148" y="158" fill="#000" font-size="11" font-weight="bold" text-anchor="middle">S</text>
+
+                <text x="117" y="205" fill="#9aa6b2" font-size="9" text-anchor="middle">C at Top · R &amp; S at Bottom</text>
+
+                <!-- Right: Inverted Triangle -->
+                <rect x="230" y="42" width="186" height="175" rx="8" fill="#181e26" stroke="#334155" stroke-width="1.5" />
+                <text x="323" y="62" fill="#e2e8f0" font-size="10" font-weight="bold" text-anchor="middle">INVERTED TRIANGLE</text>
+                <circle cx="323" cy="132" r="56" fill="#131820" stroke="#64748b" stroke-width="1.5" />
+
+                <line x1="323" y1="166" x2="292" y2="110" stroke="#38bdf8" stroke-width="2.5" />
+                <line x1="323" y1="166" x2="354" y2="110" stroke="#34d399" stroke-width="2.5" />
+                <line x1="292" y1="110" x2="354" y2="110" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="3,2" />
+
+                <circle cx="292" cy="110" r="11" fill="#38bdf8" />
+                <text x="292" y="114" fill="#000" font-size="11" font-weight="bold" text-anchor="middle">R</text>
+
+                <circle cx="354" cy="110" r="11" fill="#34d399" />
+                <text x="354" y="114" fill="#000" font-size="11" font-weight="bold" text-anchor="middle">S</text>
+
+                <circle cx="323" cy="166" r="11" fill="#fbbf24" />
+                <text x="323" y="170" fill="#000" font-size="11" font-weight="bold" text-anchor="middle">C</text>
+
+                <text x="323" y="205" fill="#9aa6b2" font-size="9" text-anchor="middle">R &amp; S at Top · C at Bottom</text>
+
+                <!-- Bottom Golden Rule Banner -->
+                <rect x="24" y="228" width="392" height="42" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5" />
+                <text x="220" y="246" fill="#fbbf24" font-size="10.5" font-weight="bold" text-anchor="middle">GOLDEN RULE: Highest Ω Pair = S–R → Third Pin = Common (C)</text>
+                <text x="220" y="261" fill="#eef2f6" font-size="9.5" text-anchor="middle">From C: Lower Ω = Run (R)  |  Higher Ω = Start (S)</text>
+              </svg>
+              <button type="button" class="ctrl-btn enlarge-btn" onclick="openLightboxFromCard(this)">
+                <span>🔍</span>
+                <span data-en="Enlarge Pinout Diagram" data-ml="ചിത്രം വലുതാക്കുക">Enlarge Pinout Diagram</span>
+              </button>
+            </div>
+            <figcaption class="figure-caption"
+                        data-en="Fig 2.1: Ohmmeter Deduction Triangle &amp; Upright vs. Inverted Fusite Pin Layouts on Hermetic Compressors"
+                        data-ml="ചിത്രം 2.1: ഓംമീറ്റർ പരിശോധന ത്രികോണവും വിവിധ കംപ്രസ്സറുകളിലെ പിൻ ക്രമീകരണവും">
+              Fig 2.1: Ohmmeter Deduction Triangle &amp; Upright vs. Inverted Fusite Pin Layouts on Hermetic Compressors
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 03: SERIES TEST LAMP METHOD
+           ==================================================================== -->
+      <section class="slide" id="t3">
+        <h2 class="section-heading"
+            data-en="03. Terminal Identification Using Series Test Lamp (230V AC)"
+            data-ml="03. സീരീസ് ടെസ്റ്റ് ലാമ്പ് (230V AC) ഉപയോഗിച്ച് ടെർമിനലുകൾ തിരിച്ചറിയുന്ന വിധം">
+          03. Terminal Identification Using Series Test Lamp (230V AC)
+        </h2>
+
+        <p style="margin-bottom:1rem;"
+           data-en="When an ohmmeter is unavailable in the field, technicians use a 230V AC Series Test Lamp fitted with a 100W or 200W incandescent bulb. Because the test bulb is wired in series with the compressor winding under test, the brightness of the bulb indicates the resistance of that circuit."
+           data-ml="ഫീൽഡിൽ ഓംമീറ്റർ ലഭ്യമല്ലാത്ത സാഹചര്യങ്ങളിൽ 100W അല്ലെങ്കിൽ 200W ഇൻകാൻഡസെന്റ് ബൾബ് ഘടിപ്പിച്ച 230V AC സീരീസ് ടെസ്റ്റ് ലാമ്പ് ഉപയോഗിക്കുന്നു. ബൾബും മോട്ടോർ വൈൻഡിംഗും സീരീസായി വരുന്നതിനാൽ ബൾബിന്റെ പ്രകാശതീവ്രത (Brightness) നോക്കി പ്രതിരോധം മനസ്സിലാക്കാം.">
+          When an ohmmeter is unavailable in the field, technicians use a <strong>230V AC Series Test Lamp</strong> fitted with a <strong>100W or 200W incandescent bulb</strong>. Because the test bulb is wired in series with the compressor winding under test, the <strong>brightness of the bulb</strong> indicates the resistance of that circuit.
+        </p>
+
+        <!-- Electrical Principle Callout -->
+        <div class="callout">
+          <div class="callout-label"
+               data-en="ELECTRICAL PRINCIPLE · BRIGHTNESS VS. RESISTANCE"
+               data-ml="വൈദ്യുത തത്വം · പ്രകാശതീവ്രതയും പ്രതിരോധവും">
+            ELECTRICAL PRINCIPLE · BRIGHTNESS VS. RESISTANCE
+          </div>
+          <p style="margin-bottom:0;"
+             data-en="By Ohm's Law, circuit current I = 230V ÷ (R_lamp + R_winding). Low winding resistance allows higher current to pass through the filament → BRIGHTER GLOW. High winding resistance limits current and drops more voltage across the coil → DIMMER GLOW."
+             data-ml="ഓം നിയമപ്രകാരം I = 230V ÷ (R_lamp + R_winding). പ്രതിരോധം കുറഞ്ഞ വൈൻഡിംഗിലൂടെ കൂടുതൽ കറന്റ് പ്രവഹിക്കുന്നതിനാൽ ബൾബ് കൂടുതൽ പ്രകാശിക്കും (Bright). പ്രതിരോധം കൂടിയ വൈൻഡിംഗിലൂടെ കുറഞ്ഞ കറന്റ് മാത്രം പ്രവഹിക്കുന്നതിനാൽ ബൾബ് മങ്ങിയാണ് കത്തുക (Dim).">
+            By Ohm's Law, circuit current <strong>I = 230V ÷ (R<sub>lamp</sub> + R<sub>winding</sub>)</strong>. Low winding resistance allows higher current to pass through the filament → <strong>BRIGHTER GLOW</strong>. High winding resistance limits current and drops more voltage across the coil → <strong>DIMMER GLOW</strong>.
+          </p>
+        </div>
+
+        <!-- 4-Step Series Test Lamp Procedure + Diagram -->
+        <div class="grid-2">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-title">
+              <span data-en="4-Step Series Test Lamp Procedure"
+                    data-ml="സീരീസ് ടെസ്റ്റ് ലാമ്പ് പരിശോധനയുടെ 4 ഘട്ടങ്ങൾ">
+                4-Step Series Test Lamp Procedure
+              </span>
+              <span class="pill-tag" style="color:var(--warn);">230V AC · 100W/200W</span>
+            </div>
+
+            <ul class="styled-list" style="list-style:none; padding-left:0;">
+              <li style="margin-bottom:0.85rem;">
+                <span class="step-badge">1</span>
+                <strong data-en="Lamp Test &amp; Live Safety:" data-ml="ലാമ്പ് പരിശോധനയും സുരക്ഷയും:">Lamp Test &amp; Live Safety:</strong>
+                <span data-en="Stand on a dry rubber mat, hold only insulated prod handles, and touch the two test prods together briefly—the bulb must glow at FULL BRIGHTNESS."
+                      data-ml="ഉണങ്ങിയ റബ്ബർ മാറ്റിൽ നിന്നുകൊണ്ട് ഇൻസുലേറ്റഡ് പ്രോബുകൾ മാത്രം പിടിക്കുക. പ്രോബുകൾ തമ്മിൽ തൊടുമ്പോൾ ബൾബ് പൂർണ്ണ പ്രകാശത്തിൽ (Full Bright) കത്തുന്നുണ്ടെന്ന് ഉറപ്പുവരുത്തുക.">
+                  Stand on a dry rubber mat, hold only insulated prod handles, and touch the two test prods together briefly—the bulb must glow at <strong>FULL BRIGHTNESS</strong>.
+                </span>
+              </li>
+
+              <li style="margin-bottom:0.85rem;">
+                <span class="step-badge">2</span>
+                <strong data-en="Body Ground Check:" data-ml="ബോഡി ഗ്രൗണ്ട് പരിശോധന:">Body Ground Check:</strong>
+                <span data-en="Place one prod on the bare copper suction stub (Ground) and touch the other prod to each of the 3 pins. Healthy = NO GLOW (Lamp OFF). Any glow (full or dim) = Grounded Winding."
+                      data-ml="ഒരു പ്രോബ് സക്ഷൻ പൈപ്പിലും (Ground) മറ്റേത് മൂന്ന് പിന്നുകളിലും വെക്കുക. നല്ല കംപ്രസ്സറിൽ ബൾബ് കത്തുകയില്ല (OFF). ബൾബ് കത്തുന്നുണ്ടെങ്കിൽ വൈൻഡിംഗ് ഗ്രൗണ്ട് ആയിട്ടുണ്ട്.">
+                  Place one prod on the bare copper suction stub (Ground) and touch the other prod to each of the 3 pins. Healthy = <strong>NO GLOW (Lamp OFF)</strong>. Any glow (full or dim) = <strong>Grounded Winding</strong>.
+                </span>
+              </li>
+
+              <li style="margin-bottom:0.85rem;">
+                <span class="step-badge">3</span>
+                <strong data-en="Find Common (C) via Dimmest Pair:" data-ml="ഏറ്റവും മങ്ങിയ പ്രകാശത്തിൽ നിന്ന് കോമൺ (C) കണ്ടെത്തുക:">Find Common (C) via Dimmest Pair:</strong>
+                <span data-en="Touch the prods across all three pairs (1–2, 2–3, 1–3). The pair where the bulb glows DIMMEST (least bright) is S–R (highest resistance). The remaining third pin is COMMON (C)."
+                      data-ml="മൂന്ന് ജോഡി പിന്നുകളിലും പ്രോബുകൾ വെച്ച് ബൾബിന്റെ പ്രകാശം താരതമ്യം ചെയ്യുക. ഏറ്റവും മങ്ങി (Dim) കത്തുന്ന ജോഡി S–R ആണ്. ബാക്കിയുള്ള മൂന്നാമത്തെ പിൻ കോമൺ (C) ആയിരിക്കും.">
+                  Touch the prods across all three pairs (1–2, 2–3, 1–3). The pair where the bulb glows <strong>DIMMEST</strong> (least bright) is S–R (highest resistance). The <strong>remaining third pin is COMMON (C)</strong>.
+                </span>
+              </li>
+
+              <li style="margin-bottom:0;">
+                <span class="step-badge">4</span>
+                <strong data-en="Find Run (R) &amp; Start (S) from Common (C):" data-ml="കോമൺ (C)-ൽ നിന്ന് R, S എന്നിവ കണ്ടെത്തുക:">Find Run (R) &amp; Start (S) from Common (C):</strong>
+                <span data-en="Hold one prod on Common (C) and touch the other two pins alternately. BRIGHTER glow = RUNNING (R) (low resistance); DIMMER glow = STARTING (S) (high resistance)."
+                      data-ml="ഒരു പ്രോബ് കോമൺ (C)-ൽ വെച്ച് മറ്റ് രണ്ട് പിന്നുകളിലും തൊട്ടുനോക്കുക. കൂടുതൽ പ്രകാശം (Brighter) = റണ്ണിംഗ് (R); മങ്ങിയ പ്രകാശം (Dimmer) = സ്റ്റാർട്ടിംഗ് (S).">
+                  Hold one prod on Common (C) and touch the other two pins alternately. <strong>BRIGHTER glow = RUNNING (R)</strong> (low resistance); <strong>DIMMER glow = STARTING (S)</strong> (high resistance).
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <figure class="figure-box" style="margin-bottom:0;">
+            <div>
+              <svg viewBox="0 0 440 295"
+                   class="zoomable"
+                   role="img"
+                   aria-label="Series Test Lamp Circuit and Brightness Comparison for C-S-R Identification"
+                   data-caption-en="Fig 3.1: 230V AC Series Test Lamp Circuit &amp; Bulb Brightness Comparison (C–R Brighter, C–S Dimmer, S–R Dimmest)"
+                   data-caption-ml="ചിത്രം 3.1: 230V AC സീരീസ് ടെസ്റ്റ് ലാമ്പ് സർക്യൂട്ടും ബൾബ് പ്രകാശ താരതമ്യവും">
+                <rect width="440" height="295" fill="#131820" />
+                <text x="220" y="23" fill="#fbbf24" font-size="11.5" font-weight="bold" text-anchor="middle">230V SERIES TEST LAMP CIRCUIT</text>
+
+                <!-- 230V AC Plug / Supply -->
+                <rect x="26" y="48" width="76" height="46" rx="6" fill="#1e293b" stroke="#f87171" stroke-width="2" />
+                <text x="64" y="68" fill="#f87171" font-size="10.5" font-weight="bold" text-anchor="middle">230V AC</text>
+                <text x="64" y="83" fill="#9aa6b2" font-size="9.5" text-anchor="middle">50 Hz Supply</text>
+
+                <!-- Phase Wire through 100W Incandescent Lamp -->
+                <line x1="102" y1="60" x2="165" y2="60" stroke="#f87171" stroke-width="2.5" />
+                <circle cx="195" cy="60" r="24" fill="rgba(251, 191, 36, 0.25)" stroke="#fbbf24" stroke-width="2.5" />
+                <path d="M 184 65 Q 195 45 206 65" fill="none" stroke="#fef08a" stroke-width="2.5" />
+                <text x="195" y="98" fill="#fbbf24" font-size="9.5" font-weight="bold" text-anchor="middle">100W / 200W Bulb</text>
+
+                <!-- Phase Test Prod -->
+                <line x1="219" y1="60" x2="295" y2="60" stroke="#f87171" stroke-width="2.5" />
+                <polygon points="295,56 315,60 295,64" fill="#ef4444" />
+
+                <!-- Neutral Test Prod -->
+                <polyline points="102,82 135,82 135,126 295,126" fill="none" stroke="#38bdf8" stroke-width="2.5" />
+                <polygon points="295,122 315,126 295,130" fill="#38bdf8" />
+
+                <!-- Compressor Terminal Cluster -->
+                <circle cx="362" cy="92" r="46" fill="#181e26" stroke="#94a3b8" stroke-width="2" />
+                <circle cx="362" cy="64" r="9" fill="#fbbf24" />
+                <text x="362" y="68" fill="#000" font-size="10" font-weight="bold" text-anchor="middle">C</text>
+                <circle cx="342" cy="112" r="9" fill="#38bdf8" />
+                <text x="342" y="116" fill="#000" font-size="10" font-weight="bold" text-anchor="middle">R</text>
+                <circle cx="382" cy="112" r="9" fill="#34d399" />
+                <text x="382" y="116" fill="#000" font-size="10" font-weight="bold" text-anchor="middle">S</text>
+
+                <!-- 3 Brightness Comparison Cards inside SVG -->
+                <!-- Card 1: C-R -->
+                <rect x="24" y="154" width="122" height="122" rx="8" fill="#181e26" stroke="#38bdf8" stroke-width="1.5" />
+                <circle cx="85" cy="190" r="18" fill="rgba(253, 224, 71, 0.72)" stroke="#fbbf24" stroke-width="2" />
+                <text x="85" y="224" fill="#38bdf8" font-size="10.5" font-weight="bold" text-anchor="middle">C – R Pair</text>
+                <text x="85" y="239" fill="#eef2f6" font-size="9.5" font-weight="bold" text-anchor="middle">BRIGHTER</text>
+                <text x="85" y="254" fill="#9aa6b2" font-size="8.5" text-anchor="middle">(Low Resistance)</text>
+
+                <!-- Card 2: C-S -->
+                <rect x="159" y="154" width="122" height="122" rx="8" fill="#181e26" stroke="#34d399" stroke-width="1.5" />
+                <circle cx="220" cy="190" r="18" fill="rgba(251, 191, 36, 0.35)" stroke="#d97706" stroke-width="2" />
+                <text x="220" y="224" fill="#34d399" font-size="10.5" font-weight="bold" text-anchor="middle">C – S Pair</text>
+                <text x="220" y="239" fill="#eef2f6" font-size="9.5" font-weight="bold" text-anchor="middle">DIMMER</text>
+                <text x="220" y="254" fill="#9aa6b2" font-size="8.5" text-anchor="middle">(Medium Resistance)</text>
+
+                <!-- Card 3: S-R -->
+                <rect x="294" y="154" width="122" height="122" rx="8" fill="#181e26" stroke="#fbbf24" stroke-width="1.5" />
+                <circle cx="355" cy="190" r="18" fill="rgba(245, 158, 11, 0.14)" stroke="#92400e" stroke-width="2" />
+                <text x="355" y="224" fill="#fbbf24" font-size="10.5" font-weight="bold" text-anchor="middle">S – R Pair</text>
+                <text x="355" y="239" fill="#eef2f6" font-size="9.5" font-weight="bold" text-anchor="middle">DIMMEST</text>
+                <text x="355" y="254" fill="#9aa6b2" font-size="8.5" text-anchor="middle">(Opposite Pin = C)</text>
+              </svg>
+              <button type="button" class="ctrl-btn enlarge-btn" onclick="openLightboxFromCard(this)">
+                <span>🔍</span>
+                <span data-en="Enlarge Test Lamp Diagram" data-ml="ചിത്രം വലുതാക്കുക">Enlarge Test Lamp Diagram</span>
+              </button>
+            </div>
+            <figcaption class="figure-caption"
+                        data-en="Fig 3.1: 230V AC Series Test Lamp Circuit &amp; Bulb Brightness Comparison (C–R Brighter, C–S Dimmer, S–R Dimmest)"
+                        data-ml="ചിത്രം 3.1: 230V AC സീരീസ് ടെസ്റ്റ് ലാമ്പ് സർക്യൂട്ടും ബൾബ് പ്രകാശ താരതമ്യവും">
+              Fig 3.1: 230V AC Series Test Lamp Circuit &amp; Bulb Brightness Comparison (C–R Brighter, C–S Dimmer, S–R Dimmest)
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Comparison Table: Ohmmeter vs Series Test Lamp -->
+        <div class="table-wrap" style="margin-top:1.25rem; margin-bottom:0;">
+          <table>
+            <thead>
+              <tr>
+                <th data-en="Feature / Parameter" data-ml="താരതമ്യ ഘടകം">Feature / Parameter</th>
+                <th data-en="Digital Multimeter (Ohmmeter)" data-ml="ഡിജിറ്റൽ മൾട്ടിമീറ്റർ (ഓംമീറ്റർ)">Digital Multimeter (Ohmmeter)</th>
+                <th data-en="230V AC Series Test Lamp (100W/200W)" data-ml="230V AC സീരീസ് ടെസ്റ്റ് ലാമ്പ്">230V AC Series Test Lamp (100W/200W)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:700;" data-en="Test Voltage Applied" data-ml="ഉപയോഗിക്കുന്ന വോൾട്ടേജ്">Test Voltage Applied</td>
+                <td><strong style="color:var(--accent-2);" data-en="Low DC battery voltage (1.5V – 3V) — completely shock-safe" data-ml="കുറഞ്ഞ DC ബാറ്ററി വോൾട്ടേജ് (1.5V–3V) — ഷോക്ക് ഭീഷണി ഇല്ല">Low DC battery voltage (1.5V – 3V) — completely shock-safe</strong></td>
+                <td><strong style="color:var(--danger);" data-en="Live 230V AC mains — requires strict insulation &amp; rubber mat" data-ml="ലൈവ് 230V AC മെയിൻ സപ്ലൈ — കർശന സുരക്ഷ ആവശ്യമാണ്">Live 230V AC mains — requires strict insulation &amp; rubber mat</strong></td>
+              </tr>
+              <tr>
+                <td style="font-weight:700;" data-en="Precision on Small Compressors" data-ml="ചെറിയ കംപ്രസ്സറുകളിലെ കൃത്യത">Precision on Small Compressors</td>
+                <td data-en="Exact numeric resistance in Ohms (e.g., 14.0 Ω vs 28.0 Ω)"
+                    data-ml="കൃത്യമായ ഓം മൂല്യം ലഭിക്കുന്നു (ഉദാ: 14.0 Ω vs 28.0 Ω)">
+                  Exact numeric resistance in Ohms (e.g., 14.0 Ω vs 28.0 Ω)
+                </td>
+                <td data-en="Visual brightness difference can be subtle if winding resistance is very high"
+                    data-ml="പ്രതിരോധം വളരെ കൂടുതലുള്ള ചെറിയ മോട്ടോറുകളിൽ പ്രകാശവ്യത്യാസം തിരിച്ചറിയാൻ പ്രയാസമാണ്">
+                  Visual brightness difference can be subtle if winding resistance is very high
+                </td>
+              </tr>
+              <tr>
+                <td style="font-weight:700;" data-en="High-Voltage Insulation Stress" data-ml="ഹൈ-വോൾട്ടേജ് ഇൻസുലേഷൻ പരിശോധന">High-Voltage Insulation Stress</td>
+                <td data-en="Tests at low voltage (use a 500V Megger for deep insulation test)"
+                    data-ml="കുറഞ്ഞ വോൾട്ടേജിലാണ് പരിശോധിക്കുന്നത് (ആഴത്തിലുള്ള പരിശോധനയ്ക്ക് മെഗ്ഗർ വേണം)">
+                  Tests at low voltage (use a 500V Megger for deep insulation test)
+                </td>
+                <td data-en="Applies 230V AC peak stress, revealing weak insulation breakdowns"
+                    data-ml="230V AC വോൾട്ടേജ് പ്രയോഗിക്കുന്നതിനാൽ ദുർബലമായ ഇൻസുലേഷൻ ചോർച്ച പെട്ടെന്ന് കണ്ടെത്താം">
+                  Applies 230V AC peak stress, revealing weak insulation breakdowns
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 04: FAULT CONDITIONS & WORKSHOP SAFETY
+           ==================================================================== -->
+      <section class="slide" id="t4">
+        <h2 class="section-heading"
+            data-en="04. Compressor Winding Faults &amp; Workshop Safety"
+            data-ml="04. കംപ്രസ്സർ വൈൻഡിംഗ് തകരാറുകളും വർക്ക്ഷോപ്പ് സുരക്ഷയും">
+          04. Compressor Winding Faults &amp; Workshop Safety
+        </h2>
+
+        <!-- Complete Fault Diagnosis Reference Table -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-en="Compressor Condition" data-ml="കംപ്രസ്സറിന്റെ അവസ്ഥ">Compressor Condition</th>
+                <th data-en="Ohmmeter Readings" data-ml="ഓംമീറ്റർ റീഡിംഗുകൾ">Ohmmeter Readings</th>
+                <th data-en="Series Test Lamp Result" data-ml="സീരീസ് ടെസ്റ്റ് ലാമ്പ് ഫലം">Series Test Lamp Result</th>
+                <th data-en="Workshop Action" data-ml="നടപടി">Workshop Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:var(--accent-2);" data-en="1. Healthy Compressor" data-ml="1. നല്ല കംപ്രസ്സർ (Healthy)">1. Healthy Compressor</strong></td>
+                <td data-en="R(C–R) + R(C–S) = R(S–R); All 3 pins to Ground = OL"
+                    data-ml="R(C–R) + R(C–S) = R(S–R); ബോഡിയിലേക്ക് OL">
+                  R(C–R) + R(C–S) = R(S–R); All 3 pins to Ground = <strong>OL</strong>
+                </td>
+                <td data-en="C–R Brighter, C–S Dimmer, S–R Dimmest; Ground = OFF"
+                    data-ml="C–R കൂടുതൽ പ്രകാശം, C–S മങ്ങിയത്, S–R ഏറ്റവും മങ്ങിയത്; ഗ്രൗണ്ട് = OFF">
+                  C–R Brighter, C–S Dimmer, S–R Dimmest; Ground = <strong>OFF</strong>
+                </td>
+                <td data-en="Fit OLP, Relay &amp; Capacitors; safe to run"
+                    data-ml="OLP, റിലേ, കപ്പാസിറ്റർ എന്നിവ ഘടിപ്പിച്ച് പ്രവർത്തിപ്പിക്കാം">
+                  Fit OLP, Relay &amp; Capacitors; safe to run
+                </td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--danger);" data-en="2. Grounded Winding" data-ml="2. ഗ്രൗണ്ട് തകരാർ (Grounded)">2. Grounded Winding</strong></td>
+                <td data-en="Numeric Ω (e.g., 0.2 Ω – 20 Ω) between pins and bare copper shell"
+                    data-ml="പിന്നുകളും ബോഡിയും തമ്മിൽ 0.2 Ω – 20 Ω കാണിക്കുന്നു">
+                  Numeric Ω (e.g., 0.2 Ω – 20 Ω) between pins and bare copper shell
+                </td>
+                <td data-en="Bulb glows (Full Bright or Dim) when tested to bare suction pipe"
+                    data-ml="സക്ഷൻ പൈപ്പിലേക്ക് പരിശോധിക്കുമ്പോൾ ബൾബ് കത്തുന്നു">
+                  Bulb glows (Full Bright or Dim) when tested to bare suction pipe
+                </td>
+                <td data-en="DO NOT POWER ON! Shock hazard — replace compressor"
+                    data-ml="വൈദ്യുതി നൽകരുത്! ഷോക്ക് ഭീഷണി — കംപ്രസ്സർ മാറ്റുക">
+                  <strong>DO NOT POWER ON!</strong> Shock hazard — replace compressor
+                </td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--warn);" data-en="3. Open Start Winding" data-ml="3. സ്റ്റാർട്ട് വൈൻഡിംഗ് ഓപ്പൺ">3. Open Start Winding</strong></td>
+                <td data-en="C–R shows normal Ω, but C–S = OL and S–R = OL"
+                    data-ml="C–R സാധാരണ Ω കാണിക്കും, പക്ഷേ C–S = OL, S–R = OL">
+                  C–R shows normal Ω, but <strong>C–S = OL</strong> and <strong>S–R = OL</strong>
+                </td>
+                <td data-en="Glows only across C–R; OFF across C–S and S–R"
+                    data-ml="C–R-ൽ മാത്രം കത്തും; C–S, S–R എന്നിവയിൽ കത്തുകയില്ല">
+                  Glows only across C–R; <strong>OFF</strong> across C–S and S–R
+                </td>
+                <td data-en="Motor hums &amp; trips OLP — replace compressor"
+                    data-ml="മോട്ടോർ മുരളുകയും OLP ട്രിപ്പ് ആവുകയും ചെയ്യും — കംപ്രസ്സർ മാറ്റുക">
+                  Motor hums &amp; trips OLP — replace compressor
+                </td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--warn);" data-en="4. Open Run Winding" data-ml="4. റൺ വൈൻഡിംഗ് ഓപ്പൺ">4. Open Run Winding</strong></td>
+                <td data-en="C–S shows normal Ω, but C–R = OL and S–R = OL"
+                    data-ml="C–S സാധാരണ Ω കാണിക്കും, പക്ഷേ C–R = OL, S–R = OL">
+                  C–S shows normal Ω, but <strong>C–R = OL</strong> and <strong>S–R = OL</strong>
+                </td>
+                <td data-en="Glows only across C–S; OFF across C–R and S–R"
+                    data-ml="C–S-ൽ മാത്രം കത്തും; C–R, S–R എന്നിവയിൽ കത്തുകയില്ല">
+                  Glows only across C–S; <strong>OFF</strong> across C–R and S–R
+                </td>
+                <td data-en="Replace compressor"
+                    data-ml="കംപ്രസ്സർ മാറ്റുക">
+                  Replace compressor
+                </td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--accent);" data-en="5. Open Common / Internal OLP" data-ml="5. കോമൺ ഓപ്പൺ / ഇന്റേണൽ OLP">5. Open Common / Internal OLP</strong></td>
+                <td data-en="All 3 pin pairs read OL (Ground = OL)"
+                    data-ml="മൂന്ന് ജോഡി പിന്നുകളിലും OL കാണിക്കുന്നു">
+                  All 3 pin pairs read <strong>OL</strong> (Ground = OL)
+                </td>
+                <td data-en="Lamp stays OFF across all 3 pairs"
+                    data-ml="മൂന്ന് ജോഡികളിലും ബൾബ് കത്തുകയില്ല">
+                  Lamp stays <strong>OFF</strong> across all 3 pairs
+                </td>
+                <td data-en="Cool compressor dome with wet cloth/fan; if still OL after cooling, replace"
+                    data-ml="കംപ്രസ്സർ തണുപ്പിച്ച ശേഷം വീണ്ടും പരിശോധിക്കുക; അപ്പോഴും OL ആണെങ്കിൽ മാറ്റുക">
+                  Cool compressor dome; if still OL after cooling, replace
+                </td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--danger);" data-en="6. Shorted Winding Turns" data-ml="6. ഷോർട്ട് വൈൻഡിംഗ്">6. Shorted Winding Turns</strong></td>
+                <td data-en="One winding drops near 0.2–0.5 Ω; sum rule R(C–R)+R(C–S)=R(S–R) fails"
+                    data-ml="പ്രതിരോധം 0.2–0.5 Ω ആയി കുറയുന്നു; തുക നിയമം തെറ്റുന്നു">
+                  One winding drops near 0.2–0.5 Ω; sum rule fails
+                </td>
+                <td data-en="Bulb glows at FULL BRIGHTNESS (same as direct short)"
+                    data-ml="ബൾബ് പൂർണ്ണ പ്രകാശത്തിൽ (Full Bright) കത്തുന്നു">
+                  Bulb glows at <strong>FULL BRIGHTNESS</strong> (same as direct short)
+                </td>
+                <td data-en="Draws locked-rotor current — replace compressor"
+                    data-ml="അമിത കറന്റ് എടുക്കും — കംപ്രസ്സർ മാറ്റുക">
+                  Draws locked-rotor current — replace compressor
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 3 Workshop Safety & Practical Rules -->
+        <div class="grid-3" style="margin-bottom:0;">
+          <div class="callout danger" style="margin-bottom:0;">
+            <div class="callout-label"
+                 data-en="SAFETY RULE 01 · NEVER USE LED / LOW-WATT LAMP"
+                 data-ml="സുരക്ഷാ നിയമം 01 · LED ബൾബ് ഉപയോഗിക്കരുത്">
+              SAFETY RULE 01 · NEVER USE LED / LOW-WATT LAMP
+            </div>
+            <p style="margin-bottom:0; font-size:0.92rem;"
+               data-en="Always use a 100W or 200W incandescent filament bulb for series testing. LED bulbs or neon testers glow even on harmless capacitive leakage and fail to show brightness differences."
+               data-ml="സീരീസ് ടെസ്റ്റ് ലാമ്പിൽ എപ്പോഴും 100W അല്ലെങ്കിൽ 200W ഫിലമെന്റ് ബൾബ് മാത്രം ഉപയോഗിക്കുക. LED ബൾബുകൾ ചെറിയ ലീക്കേജിൽ പോലും കത്തുകയും പ്രകാശവ്യത്യാസം കാണിക്കാതിരിക്കുകയും ചെയ്യും.">
+              Always use a <strong>100W or 200W incandescent filament bulb</strong> for series testing. LED bulbs or neon testers glow even on harmless capacitive leakage and fail to show brightness differences.
+            </p>
+          </div>
+
+          <div class="callout warn" style="margin-bottom:0;">
+            <div class="callout-label"
+                 data-en="SAFETY RULE 02 · INTERNAL OLP COOLDOWN"
+                 data-ml="സുരക്ഷാ നിയമം 02 · ഇന്റേണൽ OLP തണുപ്പിക്കുക">
+              SAFETY RULE 02 · INTERNAL OLP COOLDOWN
+            </div>
+            <p style="margin-bottom:0; font-size:0.92rem;"
+               data-en="Many hermetic compressors have an internal thermal overload switch embedded in the Common (C) lead. If the dome is hot, this switch opens and shows OL on all pins—wait 30–45 minutes to cool before condemning!"
+               data-ml="പല ഹെർമെറ്റിക് കംപ്രസ്സറുകളിലും കോമൺ (C) ലൈനിൽ ഉള്ളിൽ തന്നെ OLP സ്വിച്ച് ഉണ്ട്. കംപ്രസ്സർ അമിതമായി ചൂടായാൽ ഇത് ഓപ്പൺ ആവുകയും എല്ലാ പിന്നിലും OL കാണിക്കുകയും ചെയ്യും. തണുത്ത ശേഷം വീണ്ടും പരിശോധിക്കണം.">
+              Many hermetic compressors have an <strong>internal thermal overload switch</strong> embedded in the Common (C) lead. If the dome is hot, this switch opens and shows <strong>OL</strong> on all pins—wait 30–45 minutes to cool before condemning!
+            </p>
+          </div>
+
+          <div class="callout success" style="margin-bottom:0;">
+            <div class="callout-label"
+                 data-en="SAFETY RULE 03 · FUSITE PIN BLOWOUT"
+                 data-ml="സുരക്ഷാ നിയമം 03 · ഫ്യൂസൈറ്റ് പിൻ അപകടം">
+              SAFETY RULE 03 · FUSITE PIN BLOWOUT
+            </div>
+            <p style="margin-bottom:0; font-size:0.92rem;"
+               data-en="Never stand directly in front of the fusite terminal pins while energizing a suspect compressor—overheated glass-to-metal seals can blow out under high refrigerant pressure, spraying hot oil and refrigerant."
+               data-ml="തകരാറുള്ള കംപ്രസ്സർ ഓൺ ചെയ്യുമ്പോൾ ടെർമിനൽ പിന്നുകൾക്ക് നേരെ മുന്നിൽ നിൽക്കരുത്. അമിത ചൂടിൽ ഗ്ലാസ് സീൽ പൊട്ടി ഉയർന്ന മർദ്ദത്തിൽ ഓയിലും വാതകവും തെറിക്കാൻ സാധ്യതയുണ്ട്.">
+              Never stand directly in front of the fusite terminal pins while energizing a suspect compressor—overheated glass-to-metal seals can blow out under high refrigerant pressure, spraying hot oil and refrigerant.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 05: INTERACTIVE WORKSHOP SIMULATOR (OHMMETER & SERIES LAMP)
+           ==================================================================== -->
+      <section class="slide" id="t5">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:1rem;">
+          <h2 class="section-heading" style="margin-bottom:0;"
+              data-en="05. Interactive Workshop Bench Simulator (Ohmmeter &amp; Series Lamp)"
+              data-ml="05. ഇന്ററാക്ടീവ് വർക്ക്ഷോപ്പ് സിമുലേറ്റർ (ഓംമീറ്ററും സീരീസ് ലാമ്പും)">
+            05. Interactive Workshop Bench Simulator (Ohmmeter &amp; Series Lamp)
+          </h2>
+          <span id="sim-bench-badge" class="pill-tag" style="font-size:0.84rem; padding:0.35rem 0.75rem;">
+            Reports Verified: 0 / 6
+          </span>
+        </div>
+
+        <p style="margin-bottom:1rem;"
+           data-en="Test unmarked hermetic compressors just like in the ITI workshop: choose a compressor unit, switch between the Digital Ohmmeter and 230V Series Test Lamp, touch probes across Pin 1, Pin 2, Pin 3, and Body Ground, and submit your C-S-R &amp; fault report!"
+           data-ml="വർക്ക്ഷോപ്പിലേതുപോലെ അടയാളപ്പെടുത്താത്ത കംപ്രസ്സറുകൾ പരിശോധിക്കുക: ഒരു യൂണിറ്റ് തിരഞ്ഞെടുത്ത് ഓംമീറ്ററും 230V സീരീസ് ടെസ്റ്റ് ലാമ്പും മാറിമാറി ഉപയോഗിച്ച് Pin 1, Pin 2, Pin 3, ബോഡി ഗ്രൗണ്ട് എന്നിവ പരിശോധിച്ച് C, S, R എന്നിവ കണ്ടെത്തുക.">
+          Test unmarked hermetic compressors just like in the ITI workshop: choose a compressor unit, switch between the <strong>Digital Ohmmeter</strong> and <strong>230V Series Test Lamp</strong>, touch probes across <strong>Pin 1, Pin 2, Pin 3, and Body Ground</strong>, and submit your C-S-R &amp; fault report!
+        </p>
+
+        <div class="card" style="margin-bottom:0;">
+          <!-- Step 1: Compressor Unit Selector & Instrument Toggle -->
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.5rem;">
+            <span style="font-weight:800; font-size:0.9rem; color:var(--accent);"
+                  data-en="Step 1: Select Workshop Compressor Unit:"
+                  data-ml="ഘട്ടം 1: വർക്ക്ഷോപ്പ് കംപ്രസ്സർ തിരഞ്ഞെടുക്കുക:">
+              Step 1: Select Workshop Compressor Unit:
+            </span>
+            <button type="button" class="ctrl-btn" onclick="shuffleActivePinMap()"
+                    data-en="🔀 Shuffle Pin Positions (Practice)"
+                    data-ml="🔀 പിന്നുകളുടെ സ്ഥാനം മാറ്റുക">
+              🔀 Shuffle Pin Positions (Practice)
+            </button>
+          </div>
+
+          <div class="case-tabs">
+            <button id="u-btn-0" type="button" class="ctrl-btn active" onclick="selectBenchUnit(0)"
+                    data-en="Unit #1 (1.5 TR AC)" data-ml="യൂണിറ്റ് #1 (1.5 TR AC)">
+              Unit #1 (1.5 TR AC)
+            </button>
+            <button id="u-btn-1" type="button" class="ctrl-btn" onclick="selectBenchUnit(1)"
+                    data-en="Unit #2 (1/6 HP Fridge)" data-ml="യൂണിറ്റ് #2 (1/6 HP ഫ്രിഡ്ജ്)">
+              Unit #2 (1/6 HP Fridge)
+            </button>
+            <button id="u-btn-2" type="button" class="ctrl-btn" onclick="selectBenchUnit(2)"
+                    data-en="Unit #3 (Suspect A)" data-ml="യൂണിറ്റ് #3 (പരിശോധന A)">
+              Unit #3 (Suspect A)
+            </button>
+            <button id="u-btn-3" type="button" class="ctrl-btn" onclick="selectBenchUnit(3)"
+                    data-en="Unit #4 (Suspect B)" data-ml="യൂണിറ്റ് #4 (പരിശോധന B)">
+              Unit #4 (Suspect B)
+            </button>
+            <button id="u-btn-4" type="button" class="ctrl-btn" onclick="selectBenchUnit(4)"
+                    data-en="Unit #5 (Suspect C)" data-ml="യൂണിറ്റ് #5 (പരിശോധന C)">
+              Unit #5 (Suspect C)
+            </button>
+            <button id="u-btn-5" type="button" class="ctrl-btn" onclick="selectBenchUnit(5)"
+                    data-en="Unit #6 (Suspect D)" data-ml="യൂണിറ്റ് #6 (പരിശോധന D)">
+              Unit #6 (Suspect D)
+            </button>
+          </div>
+
+          <!-- Instrument Mode Toggle: Digital Ohmmeter vs 230V Series Test Lamp -->
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.85rem; padding:0.65rem 0.85rem; border-radius:10px; background:var(--surface-2); border:1px solid var(--border);">
+            <span style="font-weight:800; font-size:0.88rem;"
+                  data-en="Step 2: Choose Testing Instrument:"
+                  data-ml="ഘട്ടം 2: പരിശോധനാ ഉപകരണം തിരഞ്ഞെടുക്കുക:">
+              Step 2: Choose Testing Instrument:
+            </span>
+            <div class="btn-group" role="group" aria-label="Test Instrument Switcher">
+              <button id="inst-ohm" type="button" class="ctrl-btn active" onclick="setInstrument('ohm')"
+                      data-en="📟 Digital Ohmmeter (Ω)" data-ml="📟 ഡിജിറ്റൽ ഓംമീറ്റർ (Ω)">
+                📟 Digital Ohmmeter (Ω)
+              </button>
+              <button id="inst-lamp" type="button" class="ctrl-btn" onclick="setInstrument('lamp')"
+                      data-en="💡 230V Series Test Lamp" data-ml="💡 230V സീരീസ് ടെസ്റ്റ് ലാമ്പ്">
+                💡 230V Series Test Lamp
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Workshop Bench SVG -->
+          <svg id="workshop-bench-svg" viewBox="0 0 760 330"
+               style="width:100%; height:auto; display:block; border-radius:10px; border:1px solid var(--border); background:#131820;"
+               role="img"
+               aria-label="Interactive Hermetic Compressor Testing Bench with Digital Ohmmeter and 230V Series Test Lamp">
+            <rect width="760" height="330" rx="8" fill="#131820" />
+            <text id="bench-header-text" x="380" y="23" fill="#38bdf8" font-size="11.5" font-weight="bold" text-anchor="middle" letter-spacing="0.06em">
+              WORKSHOP TEST BENCH · CLICK ANY PIN (1, 2, 3) OR BODY GROUND TO PLACE PROBES
+            </text>
+
+            <!-- Left Side: Unmarked Hermetic Compressor Shell -->
+            <rect x="34" y="46" width="296" height="248" rx="46" fill="#1b222c" stroke="#94a3b8" stroke-width="2.5" />
+            <text id="bench-unit-label" x="182" y="72" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">UNIT #1 · UNMARKED TERMINALS</text>
+
+            <!-- Fusite Terminal Cluster -->
+            <circle cx="164" cy="174" r="72" fill="#131820" stroke="#64748b" stroke-width="2" />
+            <!-- Triangle Guide Lines -->
+            <polygon points="164,126 124,202 204,202" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="4,3" />
+
+            <!-- Clickable Pin 1 (Top) -->
+            <g class="pin-hotspot" onclick="benchTouchPin('P1')">
+              <circle cx="164" cy="126" r="17" fill="#334155" stroke="#e2e8f0" stroke-width="2.2" />
+              <text x="164" y="131" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+              <text x="164" y="102" fill="#9aa6b2" font-size="9.5" font-weight="bold" text-anchor="middle">Pin 1</text>
+            </g>
+
+            <!-- Clickable Pin 2 (Bottom Left) -->
+            <g class="pin-hotspot" onclick="benchTouchPin('P2')">
+              <circle cx="124" cy="202" r="17" fill="#334155" stroke="#e2e8f0" stroke-width="2.2" />
+              <text x="124" y="207" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">2</text>
+              <text x="104" y="232" fill="#9aa6b2" font-size="9.5" font-weight="bold" text-anchor="middle">Pin 2</text>
+            </g>
+
+            <!-- Clickable Pin 3 (Bottom Right) -->
+            <g class="pin-hotspot" onclick="benchTouchPin('P3')">
+              <circle cx="204" cy="202" r="17" fill="#334155" stroke="#e2e8f0" stroke-width="2.2" />
+              <text x="204" y="207" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">3</text>
+              <text x="224" y="232" fill="#9aa6b2" font-size="9.5" font-weight="bold" text-anchor="middle">Pin 3</text>
+            </g>
+
+            <!-- Bare Copper Suction Stub (Body Ground Point) -->
+            <g class="pin-hotspot" onclick="benchTouchPin('GND')">
+              <rect x="330" y="96" width="76" height="24" rx="4" fill="#d97706" stroke="#fbbf24" stroke-width="2" />
+              <text x="368" y="88" fill="#fbbf24" font-size="9.5" font-weight="bold" text-anchor="middle">BARE CU (GND)</text>
+              <circle cx="368" cy="108" r="6" fill="#ffffff" />
+            </g>
+
+            <text x="182" y="276" fill="#9aa6b2" font-size="9.5" text-anchor="middle">Scraped bare copper tube = Body Ground</text>
+
+            <!-- ==============================================================
+                 INSTRUMENT A: DIGITAL MULTIMETER GROUP
+                 ============================================================== -->
+            <g id="svg-group-ohm">
+              <rect x="468" y="42" width="256" height="256" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5" />
+              <text x="596" y="65" fill="#94a3b8" font-size="10.5" font-weight="bold" text-anchor="middle" letter-spacing="0.08em">DIGITAL OHMMETER (200 Ω)</text>
+
+              <!-- LCD Screen -->
+              <rect x="490" y="75" width="212" height="66" rx="6" fill="#0b111a" stroke="#334155" stroke-width="2" />
+              <text id="ohm-lcd-val" x="596" y="114" fill="#34d399" font-size="27" font-family="monospace" font-weight="bold" text-anchor="middle">2.5 Ω</text>
+              <text id="ohm-lcd-sub" x="596" y="132" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">Pin 1 – Pin 2</text>
+
+              <!-- Continuity Buzzer Status -->
+              <circle id="ohm-beep-dot" cx="508" cy="160" r="6" fill="#334155" />
+              <text id="ohm-beep-label" x="521" y="164" fill="#94a3b8" font-size="10" font-weight="bold">Continuity Buzzer: OFF</text>
+
+              <!-- Rotary Dial -->
+              <circle cx="596" cy="208" r="24" fill="#0f172a" stroke="#64748b" stroke-width="2" />
+              <line x1="596" y1="208" x2="612" y2="192" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" />
+              <text x="625" y="190" fill="#fbbf24" font-size="9.5" font-weight="bold">200 Ω</text>
+
+              <!-- Probe Jacks -->
+              <circle cx="542" cy="268" r="9" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+              <text x="542" y="288" fill="#f87171" font-size="9.5" font-weight="bold" text-anchor="middle">VΩ (+)</text>
+
+              <circle cx="650" cy="268" r="9" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+              <text x="650" y="288" fill="#38bdf8" font-size="9.5" font-weight="bold" text-anchor="middle">COM (−)</text>
+            </g>
+
+            <!-- ==============================================================
+                 INSTRUMENT B: 230V AC SERIES TEST LAMP GROUP
+                 ============================================================== -->
+            <g id="svg-group-lamp" style="display:none;">
+              <rect x="468" y="42" width="256" height="256" rx="16" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5" />
+              <text x="596" y="65" fill="#fbbf24" font-size="10.5" font-weight="bold" text-anchor="middle" letter-spacing="0.06em">230V AC SERIES TEST LAMP</text>
+
+              <!-- Radial Light Halo behind Bulb -->
+              <circle id="lamp-halo" cx="596" cy="134" r="54" fill="rgba(253, 224, 71, 0.0)" />
+
+              <!-- Glass Incandescent Bulb Envelope -->
+              <circle id="lamp-glass" cx="596" cy="128" r="32" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
+              <!-- Tungsten Filament -->
+              <path id="lamp-filament" d="M 585 144 L 585 124 L 591 118 L 596 126 L 601 118 L 607 124 L 607 144"
+                    fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" />
+              <!-- Edison Screw Base -->
+              <rect x="583" y="158" width="26" height="16" rx="3" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5" />
+
+              <!-- Brightness Status Box -->
+              <rect x="490" y="184" width="212" height="48" rx="6" fill="#0b111a" stroke="#334155" stroke-width="1.5" />
+              <text id="lamp-status-val" x="596" y="205" fill="#94a3b8" font-size="14" font-family="monospace" font-weight="bold" text-anchor="middle">LAMP OFF (0%)</text>
+              <text id="lamp-status-sub" x="596" y="222" fill="#94a3b8" font-size="9.5" text-anchor="middle">Open Circuit / No Continuity</text>
+
+              <!-- AC Supply Terminals -->
+              <circle cx="542" cy="268" r="9" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+              <text x="542" y="288" fill="#f87171" font-size="9.5" font-weight="bold" text-anchor="middle">PHASE (L)</text>
+
+              <circle cx="650" cy="268" r="9" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+              <text x="650" y="288" fill="#38bdf8" font-size="9.5" font-weight="bold" text-anchor="middle">NEUTRAL (N)</text>
+            </g>
+
+            <!-- Dynamic Red & Black Test Lead Wires -->
+            <path id="bench-lead-red" d="M 542 268 C 420 268, 310 126, 164 126" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round" />
+            <circle id="bench-tip-red" cx="164" cy="126" r="6" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+
+            <path id="bench-lead-black" d="M 650 268 C 450 308, 280 250, 124 202" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" />
+            <circle id="bench-tip-black" cx="124" cy="202" r="6" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5" />
+          </svg>
+
+          <!-- Probe Placement Buttons -->
+          <div class="probe-panel">
+            <div class="probe-box">
+              <div style="font-size:0.78rem; font-weight:800; color:#f87171; text-transform:uppercase; letter-spacing:0.05em;"
+                   data-en="Probe 1 (Red / Phase) Target"
+                   data-ml="പ്രോബ് 1 (റെഡ് / ഫേസ്)">
+                Probe 1 (Red / Phase) Target
+              </div>
+              <div class="probe-btn-row">
+                <button id="r-btn-P1" type="button" class="ctrl-btn probe-btn-red active" onclick="setBenchProbe('red', 'P1')">Pin 1</button>
+                <button id="r-btn-P2" type="button" class="ctrl-btn probe-btn-red" onclick="setBenchProbe('red', 'P2')">Pin 2</button>
+                <button id="r-btn-P3" type="button" class="ctrl-btn probe-btn-red" onclick="setBenchProbe('red', 'P3')">Pin 3</button>
+                <button id="r-btn-GND" type="button" class="ctrl-btn probe-btn-red" onclick="setBenchProbe('red', 'GND')">Body (GND)</button>
+              </div>
+            </div>
+
+            <div class="probe-box">
+              <div style="font-size:0.78rem; font-weight:800; color:#38bdf8; text-transform:uppercase; letter-spacing:0.05em;"
+                   data-en="Probe 2 (Black / Neutral) Target"
+                   data-ml="പ്രോബ് 2 (ബ്ലാക്ക് / ന്യൂട്രൽ)">
+                Probe 2 (Black / Neutral) Target
+              </div>
+              <div class="probe-btn-row">
+                <button id="b-btn-P1" type="button" class="ctrl-btn probe-btn-black" onclick="setBenchProbe('black', 'P1')">Pin 1</button>
+                <button id="b-btn-P2" type="button" class="ctrl-btn probe-btn-black active" onclick="setBenchProbe('black', 'P2')">Pin 2</button>
+                <button id="b-btn-P3" type="button" class="ctrl-btn probe-btn-black" onclick="setBenchProbe('black', 'P3')">Pin 3</button>
+                <button id="b-btn-GND" type="button" class="ctrl-btn probe-btn-black" onclick="setBenchProbe('black', 'GND')">Body (GND)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Trainee Identification & Diagnosis Report Pad -->
+          <div style="margin-top:1.15rem; padding-top:1rem; border-top:1px solid var(--border);">
+            <div style="font-weight:800; font-size:0.94rem; color:var(--accent);"
+                 data-en="Step 3: Record Your Terminal Identification &amp; Condition Report:"
+                 data-ml="ഘട്ടം 3: നിങ്ങൾ കണ്ടെത്തിയ ടെർമിനലുകളും കംപ്രസ്സറിന്റെ അവസ്ഥയും രേഖപ്പെടുത്തുക:">
+              Step 3: Record Your Terminal Identification &amp; Condition Report:
+            </div>
+
+            <div class="report-grid">
+              <div class="report-field">
+                <label for="rep-C" data-en="Common (C)" data-ml="കോമൺ (C)">Common (C)</label>
+                <select id="rep-C">
+                  <option value="">-- Select --</option>
+                  <option value="P1">Pin 1</option>
+                  <option value="P2">Pin 2</option>
+                  <option value="P3">Pin 3</option>
+                  <option value="NA">N/A (Open Fault)</option>
+                </select>
+              </div>
+
+              <div class="report-field">
+                <label for="rep-R" data-en="Running (R)" data-ml="റണ്ണിംഗ് (R)">Running (R)</label>
+                <select id="rep-R">
+                  <option value="">-- Select --</option>
+                  <option value="P1">Pin 1</option>
+                  <option value="P2">Pin 2</option>
+                  <option value="P3">Pin 3</option>
+                  <option value="NA">N/A (Open Fault)</option>
+                </select>
+              </div>
+
+              <div class="report-field">
+                <label for="rep-S" data-en="Starting (S)" data-ml="സ്റ്റാർട്ടിംഗ് (S)">Starting (S)</label>
+                <select id="rep-S">
+                  <option value="">-- Select --</option>
+                  <option value="P1">Pin 1</option>
+                  <option value="P2">Pin 2</option>
+                  <option value="P3">Pin 3</option>
+                  <option value="NA">N/A (Open Fault)</option>
+                </select>
+              </div>
+
+              <div class="report-field">
+                <label for="rep-cond" data-en="Condition" data-ml="അവസ്ഥ">Condition</label>
+                <select id="rep-cond">
+                  <option value="">-- Select --</option>
+                  <option value="healthy">Healthy Compressor</option>
+                  <option value="grounded">Grounded Winding Fault</option>
+                  <option value="open_start">Open Start Winding</option>
+                  <option value="open_common">Open Common / Internal OLP</option>
+                  <option value="short_run">Shorted Run Winding</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-top:0.8rem; display:flex; flex-wrap:wrap; gap:0.55rem;">
+              <button type="button" class="ctrl-btn active" onclick="verifyWorkshopReport()"
+                      data-en="✓ Verify My Workshop Report" data-ml="✓ റിപ്പോർട്ട് പരിശോധിക്കുക">
+                ✓ Verify My Workshop Report
+              </button>
+            </div>
+            <div id="bench-report-feedback" class="quiz-feedback"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 06: SELF-CHECK QUIZ & ORAL VIVA SPOTTER CARDS
+           ==================================================================== -->
+      <section class="slide" id="t6">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:1rem;">
+          <h2 class="section-heading" style="margin-bottom:0;"
+              data-en="06. Trainee Self-Check &amp; Oral Viva Spotter"
+              data-ml="06. സ്വയം വിലയിരുത്തലും ഓറൽ വൈവയും">
+            06. Trainee Self-Check &amp; Oral Viva Spotter
+          </h2>
+          <div style="display:flex; align-items:center; gap:0.5rem;">
+            <span id="quiz-score-badge" class="pill-tag" style="font-size:0.84rem; padding:0.35rem 0.75rem;">
+              MCQ Score: 0 / 6
+            </span>
+            <button type="button" class="ctrl-btn" onclick="resetQuiz()"
+                    data-en="↺ Reset Quiz" data-ml="↺ റീസെറ്റ്">
+              ↺ Reset Quiz
+            </button>
+          </div>
+        </div>
+
+        <!-- Lesson Mastery Tracker -->
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
+            <span style="font-weight:800; font-size:0.95rem; color:var(--accent);"
+                  data-en="Trainee Lesson Mastery Tracker (6 Workshop Units + 6 MCQs + 6 Viva Cards)"
+                  data-ml="ട്രെയിനി പുരോഗതി (6 വർക്ക്ഷോപ്പ് യൂണിറ്റുകൾ + 6 MCQs + 6 വൈവ ചോദ്യങ്ങൾ)">
+              Trainee Lesson Mastery Tracker (6 Workshop Units + 6 MCQs + 6 Viva Cards)
+            </span>
+            <span id="readiness-label" class="pill-tag">0% Complete</span>
+          </div>
+          <div class="readiness-bar-wrap">
+            <div id="readiness-fill" class="readiness-bar-fill"></div>
+          </div>
+        </div>
+
+        <!-- 6 Multiple Choice Questions -->
+        <div class="card" data-q="1">
+          <p style="font-weight:700; margin-bottom:0.5rem;"
+             data-en="1. Between which two terminals of a healthy single-phase hermetic compressor is the HIGHEST resistance measured?"
+             data-ml="1. ഒരു നല്ല സിംഗിൾ-ഫേസ് ഹെർമെറ്റിക് കംപ്രസ്സറിന്റെ ഏത് രണ്ട് ടെർമിനലുകൾക്കിടയിലാണ് ഏറ്റവും ഉയർന്ന പ്രതിരോധം ലഭിക്കുന്നത്?">
+            1. Between which two terminals of a healthy single-phase hermetic compressor is the HIGHEST resistance measured?
+          </p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkAns(this, false, 'fb-1')">A) Common (C) and Running (R)</button>
+            <button type="button" class="quiz-opt" onclick="checkAns(this, false, 'fb-1')">B) Common (C) and Starting (S)</button>
+            <button type="button" class="quiz-opt" onclick="checkAns(this, true, 'fb-1')">C) Starting (S) and Running (R)</button>
+            <button type="button" class="quiz-opt" onclick="checkAns(this, false, 'fb-1')">D) Common (C) and Body Ground</button>
+          </div>
+          <div id="fb-1" class="quiz-feedback"
+               data-en-ok="✓ Correct! Measuring across S and R places both the Start winding and Run winding in series, yielding the highest resistance."
+               data-ml-ok="✓ ശരിയുത്തരം! S, R ടെർമിനലുകൾക്കിടയിൽ അളക്കുമ്പോൾ സ്റ്റാർട്ട്, റൺ വൈൻഡിംഗുകൾ സീരീസായി വരുന്നതിനാൽ ഏറ്റവും ഉയർന്ന പ്രതിരോധം ലഭിക്കുന്നു."
+               data-en-no="✕ Incorrect. S–R connects both windings in series, producing the highest ohmmeter reading."
+               data-ml-no="✕ തെറ്റായ ഉത്തരം. സ്റ്റാർട്ടിംഗ് (S), റണ്ണിംഗ് (R) ടെർമിനലുകൾക്കിടയിലാണ് ഏറ്റവും ഉയർന്ന പ്രതിരോധം ലഭിക്കുന്നത്."></div>
+        </div>
+
+        <div class="card" data-q="2">
+          <p style="font-weight:700; margin-bottom:0.5rem;"
+             data-en="2. While testing an unmarked compressor with a 230V AC Series Test Lamp, the bulb glows DIMMEST across Pins 2 and 3. Which pin is Common (C)?"
+             data-ml="2. 230V AC സീരീസ് ടെസ്റ്റ് ലാമ്പ് ഉപയോഗിച്ച് പരിശോധിക്കുമ്പോൾ Pin 2, Pin 3 എന്നിവയ്ക്കിടയിൽ ബൾബ് ഏറ്റവും മങ്ങി (Dimmest) കത്തുന്നു. എങ്കിൽ കോമൺ (C) ഏതാണ്?">
+            2. While testing an unmarked compressor with a 230V AC Series Test Lamp, the bulb glows DIMMEST across Pins 2 and 3. Which pin is Common (C)?
+          </p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkAns(this, true, 'fb-2')">A) Pin 1</button>
+            <button type="button" class="quiz-opt" onclick="checkAns(this, false, 'fb-2')">B) Pin 2</button>
+            <button type="button" class="quiz-opt" onclick="checkAns(this, false, 'fb-2')">C) Pin 3</button>
+            <button type="button" class="quiz-opt" onclick="checkAns(this, false, 'fb-2')">D) Bare copper suction line</button>
+          </div>
+          <div id="fb-2" class="quiz-feedback"
+               data-en-ok="✓ Correct! The dimmest lamp glow indicates the highest resistance pair (S–R), so the opposite third pin (Pin 1) is Common (C)."
+               data-ml-ok="✓ ശരിയുത്തരം! ഏറ്റവും മങ്ങിയ പ്രകാശം ലഭിക്കുന്ന ജോഡി S–R ആയതിനാൽ എതിർവശത്തുള്ള മൂന്നാമത്തെ പിന്നായ Pin 1 ആണ് കോമൺ (C)."
+               data-en-no="✕ Incorrect. Dimmest glow = highest resistance (S–R), so the remaining third pin (Pin 1) is Common (C)."
+               data-ml-no="✕ തെറ്റായ ഉത്തരം. ഏറ്റവും മങ്ങിയ പ്രകാശം S–R ജോഡിയെയാണ് സൂചിപ്പിക്കുന്നത്; അതിനാൽ ബാക്കിയുള്ള Pin 1 ആണ് കോമൺ (C)."></div>
+        </div>
+
+        <div class="card" data-q="3">
+          <p style="font-weight:700; margin-bottom:0.5rem;"
+             data-en="3. Once Common (C) is identified, how does the series test lamp behave when connected between C and the Running (R) terminal compared to C and Starting (S)?"
+             data-ml="3. കോമൺ (C) കണ്ടെത്തിയ ശേഷം C-യും റണ്ണിംഗ് (R)-ഉം തമ്മിൽ സീരീസ് ടെസ്റ്റ് ലാമ്പ് ഘടിപ്പിക്കുമ്പോൾ C–S-നെ അപേക്ഷിച്ച് ബൾബ് എങ്ങനെ പ്രകാശിക്കും?">
+            3. Once Common (C) is identified, how does the series test lamp behave when connected between C and the Running (R) terminal compared to C and Starting (S)?
+          </p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkAns(this, true, 'fb-3')">A) Glows BRIGHTER across C–R because Run winding has lower resistance</button>
+            <button type="button" class="quiz-opt" onclick="checkAns(this, false, 'fb-3')">B) Glows DIMMER across C–R because Run winding has higher resistance</button>
+            <button type="button" class="quiz-opt" onclick="checkAns(this, false, 'fb-3')">C) Remains completely OFF across C–R</button>
+            <button type="button" class="quiz-opt" onclick="checkAns(this, false, 'fb-3')">D) Flickers rapidly</button>
+          </div>
+          <div id="fb-3" class="quiz-feedback"
+               data-en-ok="✓ Correct! The Running winding uses thicker copper wire with lower resistance, allowing higher current and a brighter lamp glow."
+               data-ml-ok="✓ ശരിയുത്തരം! റണ്ണിംഗ് വൈൻഡിംഗിന് പ്രതിരോധം കുറവായതിനാൽ കൂടുതൽ കറന്റ് പ്രവഹിക്കുകയും ബൾബ് കൂടുതൽ പ്രകാശത്തോടെ കത്തുകയും ചെയ്യുന്നു."
+               data-en-no="✕ Incorrect. Lower resistance in the Running winding allows more current through the series bulb, producing a brighter glow."
+               data-ml-no="✕ തെറ്റായ ഉത്തരം. റണ്ണിംഗ് വൈൻഡിംഗിന് പ്രതിരോധം കുറവായതിനാൽ ബൾബ് കൂടുതൽ പ്രകാശത്തോടെ കത്തും."></div>
+        </div>
+
+        <div class="card" data-q="4">
+          <p style="font-weight:700; margin-bottom:0.5rem;"
+             data-en="4. During a ground test on a hermetic compressor, one multimeter probe is placed on Terminal C and the other on the bare copper suction line. What reading indicates a HEALTHY insulation?"
+             data-ml="4. കംപ്രസ്സർ ബോഡി ഗ്രൗണ്ട് പരിശോധിക്കുമ്പോൾ ഒരു പ്രോബ് C-യിലും മറ്റേത് ചെമ്പ് സക്ഷൻ പൈപ്പിലും വെച്ചാൽ നല്ല ഇൻസുലേഷനെ സൂചിപ്പിക്കുന്ന റീഡിംഗ് ഏതാണ്?">
+            4. During a ground test on a hermetic compressor, one multimeter probe is placed on Terminal C and the other on the bare copper suction line. What reading indicates a HEALTHY insulation?
+          </p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkAns(this, false, 'fb-4')">A) 0.0 Ω with continuity beep</button>
+            <button type="button" class="quiz-opt" onclick="checkAns(this, false, 'fb-4')">B) 2.5 Ω</button>
+            <button type="button" class="quiz-opt" onclick="checkAns(this, true, 'fb-4')">C) OL (Over Limit / Infinite resistance)</button>
+            <button type="button" class="quiz-opt" onclick="checkAns(this, false, 'fb-4')">D) 8.5 Ω</button>
+          </div>
+          <div id="fb-4" class="quiz-feedback"
+               data-en-ok="✓ Correct! OL (infinite resistance) confirms complete electrical isolation between the internal copper windings and the steel shell."
+               data-ml-ok="✓ ശരിയുത്തരം! OL (അനന്തമായ പ്രതിരോധം) കാണിക്കുന്നത് വൈൻഡിംഗും ബോഡിയും തമ്മിൽ വൈദ്യുത ബന്ധമില്ലെന്നും ഇൻസുലേഷൻ സുരക്ഷിതമാണെന്നും ഉറപ്പാക്കുന്നു."
+               data-en-no="✕ Incorrect. Any numeric resistance between a terminal pin and the shell means the compressor is grounded; healthy insulation reads OL."
+               data-ml-no="✕ തെറ്റായ ഉത്തരം. നല്ല ഇൻസുലേഷൻ ഉള്ള കംപ്രസ്സറിൽ OL ആണ് കാണിക്കേണ്ടത്."></div>
+        </div>
+
+        <div class="card" data-q="5">
+          <p style="font-weight:700; margin-bottom:0.5rem;"
+             data-en="5. A technician measures R(C–R) = 3.0 Ω, but gets OL on both C–S and S–R. What is the exact fault?"
+             data-ml="5. ഒരു ടെക്നീഷ്യൻ പരിശോധിച്ചപ്പോൾ R(C–R) = 3.0 Ω ലഭിച്ചു, പക്ഷേ C–S, S–R എന്നിവയിൽ OL കാണിക്കുന്നു. എന്താണ് തകരാർ?">
+            5. A technician measures R(C–R) = 3.0 Ω, but gets OL on both C–S and S–R. What is the exact fault?
+          </p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkAns(this, false, 'fb-5')">A) Open Run winding</button>
+            <button type="button" class="quiz-opt" onclick="checkAns(this, true, 'fb-5')">B) Open Start winding</button>
+            <button type="button" class="quiz-opt" onclick="checkAns(this, false, 'fb-5')">C) Grounded compressor body</button>
+            <button type="button" class="quiz-opt" onclick="checkAns(this, false, 'fb-5')">D) Tripped internal OLP on Common</button>
+          </div>
+          <div id="fb-5" class="quiz-feedback"
+               data-en-ok="✓ Correct! Since C–R is intact (3.0 Ω) while both circuits involving S read OL, the Start winding is open-circuited."
+               data-ml-ok="✓ ശരിയുത്തരം! C–R ശരിയായി പ്രവർത്തിക്കുകയും S ഉൾപ്പെടുന്ന രണ്ട് സർക്യൂട്ടുകളും OL കാണിക്കുകയും ചെയ്യുന്നതിനാൽ സ്റ്റാർട്ട് വൈൻഡിംഗ് ഓപ്പൺ ആയിട്ടുണ്ട്."
+               data-en-no="✕ Incorrect. Because C–R has continuity (3.0 Ω), Common and Run are intact—the Start winding is open."
+               data-ml-no="✕ തെറ്റായ ഉത്തരം. C–R-ൽ 3.0 Ω ഉള്ളതിനാൽ റൺ വൈൻഡിംഗ് ശരിയാണ്; സ്റ്റാർട്ട് വൈൻഡിംഗ് ആണ് ഓപ്പൺ ആയത്."></div>
+        </div>
+
+        <div class="card" data-q="6">
+          <p style="font-weight:700; margin-bottom:0.5rem;"
+             data-en="6. Why must an incandescent filament bulb (100W/200W) be used instead of an LED bulb in a series test lamp?"
+             data-ml="6. സീരീസ് ടെസ്റ്റ് ലാമ്പിൽ LED ബൾബിന് പകരം 100W/200W ഇൻകാൻഡസെന്റ് ഫിലമെന്റ് ബൾബ് ഉപയോഗിക്കുന്നത് എന്തുകൊണ്ട്?">
+            6. Why must an incandescent filament bulb (100W/200W) be used instead of an LED bulb in a series test lamp?
+          </p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkAns(this, false, 'fb-6')">A) LED bulbs run on 12V DC only</button>
+            <button type="button" class="quiz-opt" onclick="checkAns(this, true, 'fb-6')">B) Incandescent bulbs show clear brightness changes with resistance and do not glow on tiny leakage</button>
+            <button type="button" class="quiz-opt" onclick="checkAns(this, false, 'fb-6')">C) LED bulbs consume too much current</button>
+            <button type="button" class="quiz-opt" onclick="checkAns(this, false, 'fb-6')">D) Incandescent bulbs step down 230V to 12V</button>
+          </div>
+          <div id="fb-6" class="quiz-feedback"
+               data-en-ok="✓ Correct! An incandescent filament responds proportionally to current, showing clear Bright vs. Dim differences between Run and Start windings."
+               data-ml-ok="✓ ശരിയുത്തരം! ഫിലമെന്റ് ബൾബ് കറന്റിനനുസരിച്ച് പ്രകാശവ്യത്യാസം കൃത്യമായി കാണിക്കുകയും ചെറിയ ലീക്കേജുകളിൽ തെറ്റായ സൂചന നൽകാതിരിക്കുകയും ചെയ്യുന്നു."
+               data-en-no="✕ Incorrect. An incandescent filament provides clear brightness variation proportional to winding current."
+               data-ml-no="✕ തെറ്റായ ഉത്തരം. പ്രതിരോധ വ്യത്യാസമനുസരിച്ച് ബൾബിന്റെ പ്രകാശവ്യത്യാസം കൃത്യമായി അറിയാൻ ഇൻകാൻഡസെന്റ് ബൾബാണ് അനുയോജ്യം."></div>
+        </div>
+
+        <!-- Oral Viva / Workshop Spotter Cards (6 Cards) -->
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-title">
+            <span data-en="Classroom Oral Viva &amp; Trade-Test Examiner Spotter Cards"
+                  data-ml="ക്ലാസ് റൂം ഓറൽ വൈവ &amp; ട്രേഡ്-ടെസ്റ്റ് ചോദ്യങ്ങൾ">
+              Classroom Oral Viva &amp; Trade-Test Examiner Spotter Cards
+            </span>
+            <span id="viva-badge" class="pill-tag">Reviewed: 0 / 6</span>
+          </div>
+
+          <div class="viva-grid">
+            <div class="viva-card">
+              <div>
+                <div class="callout-label" data-en="VIVA QUESTION 01" data-ml="വൈവ ചോദ്യം 01">VIVA QUESTION 01</div>
+                <p style="font-weight:700; margin-bottom:0;"
+                   data-en="Why must paint be scraped off the suction pipe before performing a compressor ground test?"
+                   data-ml="ബോഡി ഗ്രൗണ്ട് പരിശോധിക്കുന്നതിന് മുമ്പ് സക്ഷൻ പൈപ്പിലെ പെയിന്റ് ചുരണ്ടി കളയുന്നത് എന്തുകൊണ്ട്?">
+                  Why must paint be scraped off the suction pipe before performing a compressor ground test?
+                </p>
+                <div id="viva-ans-1" class="viva-answer"
+                     data-en="Paint and oxide layers act as electrical insulators. Touching a probe to painted metal can give a false 'OL' reading even when the compressor is dangerously grounded."
+                     data-ml="പെയിന്റും തുരുമ്പും ഇൻസുലേറ്ററായി പ്രവർത്തിക്കുന്നതിനാൽ കംപ്രസ്സർ ഗ്രൗണ്ട് ആയിരുന്നാലും മീറ്ററിൽ തെറ്റായി 'OL' കാണിക്കാൻ സാധ്യതയുണ്ട്.">
+                  Paint and oxide layers act as electrical insulators. Touching a probe to painted metal can give a false 'OL' reading even when the compressor is dangerously grounded.
+                </div>
+              </div>
+              <button type="button" class="ctrl-btn" onclick="toggleViva(1, this)"
+                      data-en="👁 Reveal Instructor Answer" data-ml="👁 ഉത്തരം കാണുക">
+                👁 Reveal Instructor Answer
+              </button>
+            </div>
+
+            <div class="viva-card">
+              <div>
+                <div class="callout-label" data-en="VIVA QUESTION 02" data-ml="വൈവ ചോദ്യം 02">VIVA QUESTION 02</div>
+                <p style="font-weight:700; margin-bottom:0;"
+                   data-en="Why is the Series Test Lamp method less effective on very small 1/8 HP or 1/6 HP domestic refrigerator compressors?"
+                   data-ml="വളരെ ചെറിയ (1/8 HP, 1/6 HP) ഫ്രിഡ്ജ് കംപ്രസ്സറുകളിൽ സീരീസ് ടെസ്റ്റ് ലാമ്പ് രീതി അത്ര ഫലപ്രദമല്ലാത്തത് എന്തുകൊണ്ട്?">
+                  Why is the Series Test Lamp method less effective on very small 1/8 HP or 1/6 HP domestic refrigerator compressors?
+                </p>
+                <div id="viva-ans-2" class="viva-answer"
+                     data-en="Small domestic compressors have high winding resistance (15 Ω to 45 Ω), which limits current through a 100W/200W bulb so much that the filament barely glows, making brightness comparison difficult."
+                     data-ml="ചെറിയ ഫ്രിഡ്ജ് കംപ്രസ്സറുകളുടെ വൈൻഡിംഗ് പ്രതിരോധം വളരെ കൂടുതലായതിനാൽ (15 Ω – 45 Ω) ബൾബ് വളരെ മങ്ങി മാത്രമേ കത്തുകയുള്ളൂ; അതിനാൽ പ്രകാശവ്യത്യാസം തിരിച്ചറിയാൻ പ്രയാസമാണ്.">
+                  Small domestic compressors have high winding resistance (15 Ω to 45 Ω), which limits current through a 100W/200W bulb so much that the filament barely glows, making brightness comparison difficult.
+                </div>
+              </div>
+              <button type="button" class="ctrl-btn" onclick="toggleViva(2, this)"
+                      data-en="👁 Reveal Instructor Answer" data-ml="👁 ഉത്തരം കാണുക">
+                👁 Reveal Instructor Answer
+              </button>
+            </div>
+
+            <div class="viva-card">
+              <div>
+                <div class="callout-label" data-en="VIVA QUESTION 03" data-ml="വൈവ ചോദ്യം 03">VIVA QUESTION 03</div>
+                <p style="font-weight:700; margin-bottom:0;"
+                   data-en="All three pairs (1–2, 2–3, 1–3) read OL on a compressor that just stopped running and feels very hot. Is it definitely burnt out?"
+                   data-ml="പ്രവർത്തിച്ചുകൊണ്ടിരുന്ന ഉടനെ നിന്നതും നല്ല ചൂടുള്ളതുമായ ഒരു കംപ്രസ്സറിൽ മൂന്ന് പിന്നുകളിലും OL കാണിക്കുന്നു. അത് കത്തിപ്പോയെന്ന് ഉറപ്പിക്കാമോ?">
+                  All three pairs (1–2, 2–3, 1–3) read OL on a compressor that just stopped running and feels very hot. Is it definitely burnt out?
+                </p>
+                <div id="viva-ans-3" class="viva-answer"
+                     data-en="No! An internal thermal overload protector (internal OLP) wired in the Common lead may have tripped due to high temperature. Allow the shell to cool for 30–45 minutes and re-test before condemning."
+                     data-ml="ഇല്ല! കോമൺ ലൈനിൽ ഉള്ളിൽ ഘടിപ്പിച്ചിട്ടുള്ള ഇന്റേണൽ OLP അമിത ചൂടുകാരണം ട്രിപ്പ് ആയതാകാം. കംപ്രസ്സർ തണുത്ത ശേഷം (30–45 മിനിറ്റ്) വീണ്ടും പരിശോധിക്കണം.">
+                  No! An internal thermal overload protector (internal OLP) wired in the Common lead may have tripped due to high temperature. Allow the shell to cool for 30–45 minutes and re-test before condemning.
+                </div>
+              </div>
+              <button type="button" class="ctrl-btn" onclick="toggleViva(3, this)"
+                      data-en="👁 Reveal Instructor Answer" data-ml="👁 ഉത്തരം കാണുക">
+                👁 Reveal Instructor Answer
+              </button>
+            </div>
+
+            <div class="viva-card">
+              <div>
+                <div class="callout-label" data-en="VIVA QUESTION 04" data-ml="വൈവ ചോദ്യം 04">VIVA QUESTION 04</div>
+                <p style="font-weight:700; margin-bottom:0;"
+                   data-en="What happens if 230V AC mains is accidentally connected across Common (C) and Starting (S) instead of Common (C) and Running (R)?"
+                   data-ml="അബദ്ധത്തിൽ 230V AC മെയിൻ സപ്ലൈ C–R-ന് പകരം C–S-ൽ നൽകിയാൽ എന്ത് സംഭവിക്കും?">
+                  What happens if 230V AC mains is accidentally connected across Common (C) and Starting (S) instead of Common (C) and Running (R)?
+                </p>
+                <div id="viva-ans-4" class="viva-answer"
+                     data-en="The thin-wire Start winding is designed for momentary starting duty only. Continuous 230V across C–S overheats and burns out the Start winding within seconds."
+                     data-ml="നേർത്ത കമ്പികൊണ്ടുള്ള സ്റ്റാർട്ട് വൈൻഡിംഗ് നിമിഷനേരത്തേക്ക് മാത്രം പ്രവർത്തിക്കാൻ നിർമ്മിച്ചതാണ്. തുടർച്ചയായി 230V ലഭിച്ചാൽ നിമിഷങ്ങൾക്കകം സ്റ്റാർട്ട് വൈൻഡിംഗ് കത്തിപ്പോകും.">
+                  The thin-wire Start winding is designed for momentary starting duty only. Continuous 230V across C–S overheats and burns out the Start winding within seconds.
+                </div>
+              </div>
+              <button type="button" class="ctrl-btn" onclick="toggleViva(4, this)"
+                      data-en="👁 Reveal Instructor Answer" data-ml="👁 ഉത്തരം കാണുക">
+                👁 Reveal Instructor Answer
+              </button>
+            </div>
+
+            <div class="viva-card">
+              <div>
+                <div class="callout-label" data-en="VIVA QUESTION 05" data-ml="വൈവ ചോദ്യം 05">VIVA QUESTION 05</div>
+                <p style="font-weight:700; margin-bottom:0;"
+                   data-en="How do you mathematically verify your C, S, and R identification after taking the three ohmmeter readings?"
+                   data-ml="മൂന്ന് ഓംമീറ്റർ റീഡിംഗുകൾ എടുത്ത ശേഷം C, S, R എന്നിവ ശരിയാണെന്ന് എങ്ങനെ ഗണിതശാസ്ത്രപരമായി ഉറപ്പുവരുത്താം?">
+                  How do you mathematically verify your C, S, and R identification after taking the three ohmmeter readings?
+                </p>
+                <div id="viva-ans-5" class="viva-answer"
+                     data-en="The sum of the two smaller readings must equal the largest reading: R(C–R) + R(C–S) = R(S–R) (within ±0.2 Ω meter lead tolerance)."
+                     data-ml="ചെറിയ രണ്ട് പ്രതിരോധങ്ങളുടെ തുക ഏറ്റവും വലിയ പ്രതിരോധത്തിന് തുല്യമായിരിക്കണം: R(C–R) + R(C–S) = R(S–R).">
+                  The sum of the two smaller readings must equal the largest reading: R(C–R) + R(C–S) = R(S–R) (within ±0.2 Ω meter lead tolerance).
+                </div>
+              </div>
+              <button type="button" class="ctrl-btn" onclick="toggleViva(5, this)"
+                      data-en="👁 Reveal Instructor Answer" data-ml="👁 ഉത്തരം കാണുക">
+                👁 Reveal Instructor Answer
+              </button>
+            </div>
+
+            <div class="viva-card">
+              <div>
+                <div class="callout-label" data-en="VIVA QUESTION 06" data-ml="വൈവ ചോദ്യം 06">VIVA QUESTION 06</div>
+                <p style="font-weight:700; margin-bottom:0;"
+                   data-en="What is the difference between a 'Grounded Winding' and an 'Open Winding'?"
+                   data-ml="ഗ്രൗണ്ടഡ് വൈൻഡിംഗും (Grounded Winding) ഓപ്പൺ വൈൻഡിംഗും (Open Winding) തമ്മിലുള്ള വ്യത്യാസം എന്താണ്?">
+                  What is the difference between a 'Grounded Winding' and an 'Open Winding'?
+                </p>
+                <div id="viva-ans-6" class="viva-answer"
+                     data-en="Grounded Winding means enamel insulation failed and copper touches the metal shell (continuity to body). Open Winding means the copper coil wire broke inside (infinite resistance / OL between terminals)."
+                     data-ml="വൈൻഡിംഗ് ഇൻസുലേഷൻ തകരാറിലായി കമ്പി ഉരുക്ക് ബോഡിയിൽ മുട്ടുന്നതാണ് Grounded Winding. ഉള്ളിലെ ചെമ്പുകമ്പി പൊട്ടി വൈദ്യുതി പ്രവാഹം നിലയ്ക്കുന്നതാണ് Open Winding.">
+                  Grounded Winding means enamel insulation failed and copper touches the metal shell (continuity to body). Open Winding means the copper coil wire broke inside (infinite resistance / OL between terminals).
+                </div>
+              </div>
+              <button type="button" class="ctrl-btn" onclick="toggleViva(6, this)"
+                      data-en="👁 Reveal Instructor Answer" data-ml="👁 ഉത്തരം കാണുക">
+                👁 Reveal Instructor Answer
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           BOTTOM PREV / NEXT NAVIGATION
+           ==================================================================== -->
+      <div class="bottom-nav">
+        <button id="prev-btn" type="button" class="ctrl-btn" onclick="stepTab(-1)"
+                data-en="← Previous" data-ml="← മുമ്പത്തേത്">
+          ← Previous
+        </button>
+        <span id="page-indicator" class="page-indicator">Section 1 of 6</span>
+        <button id="next-btn" type="button" class="ctrl-btn" onclick="stepTab(1)"
+                data-en="Next →" data-ml="അടുത്തത് →">
+          Next →
+        </button>
+      </div>
+
+      <!-- ====================================================================
+           BOTTOM ATTRIBUTION FOOTER ONLY (LOCKED TEMPLATE SHELL)
+           ==================================================================== -->
+      <footer style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); text-align: center; font-size: 0.82rem; color: var(--muted); font-weight: 600;">
+        <span data-en="Prepared by ABHINAND A P, JI, RACT, Industrial Training Department, Keralam"
+              data-ml="തയ്യാറാക്കിയത്: അഭിനന്ദ് എ പി, JI, RACT, ഇൻഡസ്ട്രിയൽ ട്രെയിനിംഗ് ഡിപ്പാർട്ട്മെന്റ്, കേരളം">
+          Prepared by ABHINAND A P, JI, RACT, Industrial Training Department, Keralam
+        </span>
+        <span style="margin: 0 0.4rem;">·</span>
+        <a href="mailto:apabhinand82@gmail.com" style="color: var(--accent); text-decoration: none; font-weight: 700;">
+          apabhinand82@gmail.com
+        </a>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       CLICK-TO-ZOOM LIGHTBOX MODAL
+       ======================================================================== -->
+  <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" onclick="handleLightboxBackdrop(event)">
+    <div class="lightbox-topbar">
+      <span style="font-size:0.82rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:#38bdf8;"
+            data-en="Technical Diagram Viewer"
+            data-ml="ടെക്നിക്കൽ ഡയഗ്രം വ്യൂവർ">
+        Technical Diagram Viewer
+      </span>
+      <div style="display:flex; align-items:center; gap:0.4rem;">
+        <button type="button" class="lb-btn" onclick="adjustLightboxZoom(-0.25)" title="Zoom Out">−</button>
+        <span id="lightbox-zoom-label" style="font-family:monospace; font-size:0.84rem; font-weight:700; min-width:3.4rem; text-align:center;">100%</span>
+        <button type="button" class="lb-btn" onclick="adjustLightboxZoom(0.25)" title="Zoom In">+</button>
+        <button type="button" class="lb-btn" onclick="resetLightboxZoom()">100%</button>
+        <button type="button" class="lb-btn close" onclick="closeLightbox()" aria-label="Close Viewer">✕</button>
+      </div>
+    </div>
+
+    <div id="lightbox-viewport" class="lightbox-viewport">
+      <div id="lightbox-stage" class="lightbox-stage"></div>
+    </div>
+
+    <div class="lightbox-caption-bar">
+      <p id="lightbox-caption" style="margin:0;"></p>
+    </div>
+  </div>
+
+  <script>
+    /* ========================================================================
+       STATE MANAGEMENT
+       ======================================================================== */
+    let currentTab = 0;
+    let fontScale = 1.0;
+    let currentLang = 'en';
+    let lightboxZoom = 1.0;
+    let activeLightboxSource = null;
+
+    // Workshop Simulator State
+    let activeBenchUnit = 0;
+    let activeInstrument = 'ohm'; // 'ohm' | 'lamp'
+    let benchRedProbe = 'P1';
+    let benchBlackProbe = 'P2';
+    let benchTouchTurn = 'red';
+    const unitReportsVerified = {};
+
+    // Pin layouts that can be shuffled for authentic practice
+    const pinPermutations = [
+      { P1: 'C', P2: 'R', P3: 'S' },
+      { P1: 'R', P2: 'S', P3: 'C' },
+      { P1: 'S', P2: 'C', P3: 'R' },
+      { P1: 'C', P2: 'S', P3: 'R' }
+    ];
+    let permIndex = 0;
+
+    // Quiz & Viva State
+    const quizAnswered = {};
+    const vivaOpened = {};
+
+    /* ========================================================================
+       6 WORKSHOP COMPRESSOR UNITS DATA (OHMMETER + 230V SERIES LAMP)
+       ======================================================================== */
+    const benchUnits = [
+      {
+        // Unit #1: Healthy 1.5 TR Rotary/Reciprocating AC Compressor
+        titleEn: 'UNIT #1 · 1.5 TR AC COMPRESSOR (UNMARKED)',
+        titleMl: 'യൂണിറ്റ് #1 · 1.5 TR AC കംപ്രസ്സർ',
+        cond: 'healthy',
+        // Electrical resistances between true C, R, S, GND
+        ohm: {
+          'C-R': { val: '2.5 Ω', beep: false },
+          'C-S': { val: '6.0 Ω', beep: false },
+          'R-S': { val: '8.5 Ω', beep: false },
+          'C-GND': { val: 'OL', beep: false },
+          'R-GND': { val: 'OL', beep: false },
+          'S-GND': { val: 'OL', beep: false }
+        },
+        lamp: {
+          'C-R': { level: 'bright', pct: '75%', labelEn: 'BRIGHT GLOW (75%)', labelMl: 'കൂടുതൽ പ്രകാശം (75%)', subEn: 'Low Resistance Winding', subMl: 'കുറഞ്ഞ പ്രതിരോധം' },
+          'C-S': { level: 'dim', pct: '45%', labelEn: 'DIM GLOW (45%)', labelMl: 'മങ്ങിയ പ്രകാശം (45%)', subEn: 'Medium Resistance Winding', subMl: 'ഇടത്തരം പ്രതിരോധം' },
+          'R-S': { level: 'verydim', pct: '25%', labelEn: 'VERY DIM GLOW (25%)', labelMl: 'ഏറ്റവും മങ്ങിയ പ്രകാശം (25%)', subEn: 'Highest Resistance (Series)', subMl: 'ഏറ്റവും ഉയർന്ന പ്രതിരോധം' },
+          'C-GND': { level: 'off', pct: '0%', labelEn: 'LAMP OFF (0%)', labelMl: 'ലാമ്പ് ഓഫ് (0%)', subEn: 'Good Ground Insulation', subMl: 'ഗ്രൗണ്ട് തകരാർ ഇല്ല' },
+          'R-GND': { level: 'off', pct: '0%', labelEn: 'LAMP OFF (0%)', labelMl: 'ലാമ്പ് ഓഫ് (0%)', subEn: 'Good Ground Insulation', subMl: 'ഗ്രൗണ്ട് തകരാർ ഇല്ല' },
+          'S-GND': { level: 'off', pct: '0%', labelEn: 'LAMP OFF (0%)', labelMl: 'ലാമ്പ് ഓഫ് (0%)', subEn: 'Good Ground Insulation', subMl: 'ഗ്രൗണ്ട് തകരാർ ഇല്ല' }
+        }
+      },
+      {
+        // Unit #2: Healthy 1/6 HP Domestic Refrigerator Compressor
+        titleEn: 'UNIT #2 · 1/6 HP FRIDGE COMPRESSOR (UNMARKED)',
+        titleMl: 'യൂണിറ്റ് #2 · 1/6 HP ഫ്രിഡ്ജ് കംപ്രസ്സർ',
+        cond: 'healthy',
+        ohm: {
+          'C-R': { val: '14.0 Ω', beep: false },
+          'C-S': { val: '28.0 Ω', beep: false },
+          'R-S': { val: '42.0 Ω', beep: false },
+          'C-GND': { val: 'OL', beep: false },
+          'R-GND': { val: 'OL', beep: false },
+          'S-GND': { val: 'OL', beep: false }
+        },
+        lamp: {
+          'C-R': { level: 'dim', pct: '48%', labelEn: 'MEDIUM-DIM GLOW (48%)', labelMl: 'മിതമായ പ്രകാശം (48%)', subEn: '14 Ω Run Winding', subMl: '14 Ω റൺ വൈൻഡിംഗ്' },
+          'C-S': { level: 'verydim', pct: '25%', labelEn: 'FAINT DIM GLOW (25%)', labelMl: 'നേർത്ത പ്രകാശം (25%)', subEn: '28 Ω Start Winding', subMl: '28 Ω സ്റ്റാർട്ട് വൈൻഡിംഗ്' },
+          'R-S': { level: 'faint', pct: '12%', labelEn: 'BARELY GLOWING (12%)', labelMl: 'വളരെ നേർത്ത പ്രകാശം (12%)', subEn: '42 Ω Series Windings', subMl: '42 Ω സീരീസ് വൈൻഡിംഗ്' },
+          'C-GND': { level: 'off', pct: '0%', labelEn: 'LAMP OFF (0%)', labelMl: 'ലാമ്പ് ഓഫ് (0%)', subEn: 'Good Ground Insulation', subMl: 'ഗ്രൗണ്ട് തകരാർ ഇല്ല' },
+          'R-GND': { level: 'off', pct: '0%', labelEn: 'LAMP OFF (0%)', labelMl: 'ലാമ്പ് ഓഫ് (0%)', subEn: 'Good Ground Insulation', subMl: 'ഗ്രൗണ്ട് തകരാർ ഇല്ല' },
+          'S-GND': { level: 'off', pct: '0%', labelEn: 'LAMP OFF (0%)', labelMl: 'ലാമ്പ് ഓഫ് (0%)', subEn: 'Good Ground Insulation', subMl: 'ഗ്രൗണ്ട് തകരാർ ഇല്ല' }
+        }
+      },
+      {
+        // Unit #3: Grounded Winding Fault
+        titleEn: 'UNIT #3 · SUSPECT COMPRESSOR A',
+        titleMl: 'യൂണിറ്റ് #3 · പരിശോധന കംപ്രസ്സർ A',
+        cond: 'grounded',
+        ohm: {
+          'C-R': { val: '2.5 Ω', beep: false },
+          'C-S': { val: '6.0 Ω', beep: false },
+          'R-S': { val: '8.5 Ω', beep: false },
+          'C-GND': { val: '0.3 Ω', beep: true },
+          'R-GND': { val: '2.8 Ω', beep: true },
+          'S-GND': { val: '6.3 Ω', beep: true }
+        },
+        lamp: {
+          'C-R': { level: 'bright', pct: '75%', labelEn: 'BRIGHT GLOW (75%)', labelMl: 'കൂടുതൽ പ്രകാശം (75%)', subEn: 'Run Winding', subMl: 'റൺ വൈൻഡിംഗ്' },
+          'C-S': { level: 'dim', pct: '45%', labelEn: 'DIM GLOW (45%)', labelMl: 'മങ്ങിയ പ്രകാശം (45%)', subEn: 'Start Winding', subMl: 'സ്റ്റാർട്ട് വൈൻഡിംഗ്' },
+          'R-S': { level: 'verydim', pct: '25%', labelEn: 'VERY DIM GLOW (25%)', labelMl: 'ഏറ്റവും മങ്ങിയ പ്രകാശം (25%)', subEn: 'Series Windings', subMl: 'സീരീസ് വൈൻഡിംഗ്' },
+          'C-GND': { level: 'full', pct: '100%', labelEn: 'FULL BRIGHT (100% FAULT!)', labelMl: 'പൂർണ്ണ പ്രകാശം (ഗ്രൗണ്ട് തകരാർ!)', subEn: 'DEAD GROUND TO SHELL!', subMl: 'ബോഡി എർത്ത് ആയിട്ടുണ്ട്!' },
+          'R-GND': { level: 'bright', pct: '75%', labelEn: 'BRIGHT GLOW (FAULT!)', labelMl: 'പ്രകാശിക്കുന്നു (ഗ്രൗണ്ട് തകരാർ!)', subEn: 'Grounded via Winding!', subMl: 'വൈൻഡിംഗ് ഗ്രൗണ്ട് ആയിട്ടുണ്ട്!' },
+          'S-GND': { level: 'dim', pct: '45%', labelEn: 'DIM GLOW (FAULT!)', labelMl: 'മങ്ങി കത്തുന്നു (ഗ്രൗണ്ട് തകരാർ!)', subEn: 'Grounded via Winding!', subMl: 'വൈൻഡിംഗ് ഗ്രൗണ്ട് ആയിട്ടുണ്ട്!' }
+        }
+      },
+      {
+        // Unit #4: Open Start Winding
+        titleEn: 'UNIT #4 · SUSPECT COMPRESSOR B',
+        titleMl: 'യൂണിറ്റ് #4 · പരിശോധന കംപ്രസ്സർ B',
+        cond: 'open_start',
+        ohm: {
+          'C-R': { val: '2.8 Ω', beep: false },
+          'C-S': { val: 'OL', beep: false },
+          'R-S': { val: 'OL', beep: false },
+          'C-GND': { val: 'OL', beep: false },
+          'R-GND': { val: 'OL', beep: false },
+          'S-GND': { val: 'OL', beep: false }
+        },
+        lamp: {
+          'C-R': { level: 'bright', pct: '75%', labelEn: 'BRIGHT GLOW (75%)', labelMl: 'കൂടുതൽ പ്രകാശം (75%)', subEn: 'Run Winding Intact', subMl: 'റൺ വൈൻഡിംഗ് ശരിയാണ്' },
+          'C-S': { level: 'off', pct: '0%', labelEn: 'LAMP OFF (0% FAULT!)', labelMl: 'ലാമ്പ് ഓഫ് (തകരാർ!)', subEn: 'Open Start Winding!', subMl: 'സ്റ്റാർട്ട് വൈൻഡിംഗ് ഓപ്പൺ!' },
+          'R-S': { level: 'off', pct: '0%', labelEn: 'LAMP OFF (0% FAULT!)', labelMl: 'ലാമ്പ് ഓഫ് (തകരാർ!)', subEn: 'Open Start Circuit!', subMl: 'സ്റ്റാർട്ട് സർക്യൂട്ട് ഓപ്പൺ!' },
+          'C-GND': { level: 'off', pct: '0%', labelEn: 'LAMP OFF (0%)', labelMl: 'ലാമ്പ് ഓഫ് (0%)', subEn: 'No Ground Fault', subMl: 'ഗ്രൗണ്ട് തകരാർ ഇല്ല' },
+          'R-GND': { level: 'off', pct: '0%', labelEn: 'LAMP OFF (0%)', labelMl: 'ലാമ്പ് ഓഫ് (0%)', subEn: 'No Ground Fault', subMl: 'ഗ്രൗണ്ട് തകരാർ ഇല്ല' },
+          'S-GND': { level: 'off', pct: '0%', labelEn: 'LAMP OFF (0%)', labelMl: 'ലാമ്പ് ഓഫ് (0%)', subEn: 'No Ground Fault', subMl: 'ഗ്രൗണ്ട് തകരാർ ഇല്ല' }
+        }
+      },
+      {
+        // Unit #5: Open Common / Tripped Internal OLP
+        titleEn: 'UNIT #5 · SUSPECT COMPRESSOR C',
+        titleMl: 'യൂണിറ്റ് #5 · പരിശോധന കംപ്രസ്സർ C',
+        cond: 'open_common',
+        ohm: {
+          'C-R': { val: 'OL', beep: false },
+          'C-S': { val: 'OL', beep: false },
+          'R-S': { val: 'OL', beep: false },
+          'C-GND': { val: 'OL', beep: false },
+          'R-GND': { val: 'OL', beep: false },
+          'S-GND': { val: 'OL', beep: false }
+        },
+        lamp: {
+          'C-R': { level: 'off', pct: '0%', labelEn: 'LAMP OFF (0% FAULT!)', labelMl: 'ലാമ്പ് ഓഫ് (തകരാർ!)', subEn: 'Open Common / Internal OLP', subMl: 'കോമൺ ഓപ്പൺ / OLP ട്രിപ്പ്' },
+          'C-S': { level: 'off', pct: '0%', labelEn: 'LAMP OFF (0% FAULT!)', labelMl: 'ലാമ്പ് ഓഫ് (തകരാർ!)', subEn: 'Open Common / Internal OLP', subMl: 'കോമൺ ഓപ്പൺ / OLP ട്രിപ്പ്' },
+          'R-S': { level: 'off', pct: '0%', labelEn: 'LAMP OFF (0% FAULT!)', labelMl: 'ലാമ്പ് ഓഫ് (തകരാർ!)', subEn: 'Open Common / Internal OLP', subMl: 'കോമൺ ഓപ്പൺ / OLP ട്രിപ്പ്' },
+          'C-GND': { level: 'off', pct: '0%', labelEn: 'LAMP OFF (0%)', labelMl: 'ലാമ്പ് ഓഫ് (0%)', subEn: 'No Ground Fault', subMl: 'ഗ്രൗണ്ട് തകരാർ ഇല്ല' },
+          'R-GND': { level: 'off', pct: '0%', labelEn: 'LAMP OFF (0%)', labelMl: 'ലാമ്പ് ഓഫ് (0%)', subEn: 'No Ground Fault', subMl: 'ഗ്രൗണ്ട് തകരാർ ഇല്ല' },
+          'S-GND': { level: 'off', pct: '0%', labelEn: 'LAMP OFF (0%)', labelMl: 'ലാമ്പ് ഓഫ് (0%)', subEn: 'No Ground Fault', subMl: 'ഗ്രൗണ്ട് തകരാർ ഇല്ല' }
+        }
+      },
+      {
+        // Unit #6: Shorted Run Winding
+        titleEn: 'UNIT #6 · SUSPECT COMPRESSOR D',
+        titleMl: 'യൂണിറ്റ് #6 · പരിശോധന കംപ്രസ്സർ D',
+        cond: 'short_run',
+        ohm: {
+          'C-R': { val: '0.3 Ω', beep: true },
+          'C-S': { val: '6.0 Ω', beep: false },
+          'R-S': { val: '6.3 Ω', beep: false },
+          'C-GND': { val: 'OL', beep: false },
+          'R-GND': { val: 'OL', beep: false },
+          'S-GND': { val: 'OL', beep: false }
+        },
+        lamp: {
+          'C-R': { level: 'full', pct: '100%', labelEn: 'FULL BRIGHT (100% FAULT!)', labelMl: 'പൂർണ്ണ പ്രകാശം (ഷോർട്ട് തകരാർ!)', subEn: 'Shorted Run Winding!', subMl: 'റൺ വൈൻഡിംഗ് ഷോർട്ട്!' },
+          'C-S': { level: 'dim', pct: '45%', labelEn: 'DIM GLOW (45%)', labelMl: 'മങ്ങിയ പ്രകാശം (45%)', subEn: 'Start Winding', subMl: 'സ്റ്റാർട്ട് വൈൻഡിംഗ്' },
+          'R-S': { level: 'dim', pct: '43%', labelEn: 'DIM GLOW (43%)', labelMl: 'മങ്ങിയ പ്രകാശം (43%)', subEn: 'Almost Equal to C–S!', subMl: 'C–S-ന് ഏകദേശം തുല്യം!' },
+          'C-GND': { level: 'off', pct: '0%', labelEn: 'LAMP OFF (0%)', labelMl: 'ലാമ്പ് ഓഫ് (0%)', subEn: 'No Ground Fault', subMl: 'ഗ്രൗണ്ട് തകരാർ ഇല്ല' },
+          'R-GND': { level: 'off', pct: '0%', labelEn: 'LAMP OFF (0%)', labelMl: 'ലാമ്പ് ഓഫ് (0%)', subEn: 'No Ground Fault', subMl: 'ഗ്രൗണ്ട് തകരാർ ഇല്ല' },
+          'S-GND': { level: 'off', pct: '0%', labelEn: 'LAMP OFF (0%)', labelMl: 'ലാമ്പ് ഓഫ് (0%)', subEn: 'No Ground Fault', subMl: 'ഗ്രൗണ്ട് തകരാർ ഇല്ല' }
+        }
+      }
+    ];
+
+    const benchCoords = {
+      'P1': { x: 164, y: 126 },
+      'P2': { x: 124, y: 202 },
+      'P3': { x: 204, y: 202 },
+      'GND': { x: 368, y: 108 }
+    };
+
+    /* ========================================================================
+       STICKY HEADER OFFSET SYNC FOR STEPPER BAR
+       ======================================================================== */
+    function updateStepperOffset() {
+      const header = document.getElementById('site-header');
+      const stepper = document.getElementById('stepper-nav');
+      if (header && stepper) {
+        stepper.style.top = header.offsetHeight + 'px';
+      }
+    }
+
+    /* ========================================================================
+       NAVIGATION TABS & URL HASH ROUTING (#t1 to #t6)
+       ======================================================================== */
+    function showTab(index, updateHash = true) {
+      const slides = document.querySelectorAll('.slide');
+      const tabs = document.querySelectorAll('#tab-bar .tab-btn');
+      if (index < 0 || index >= slides.length) return;
+
+      currentTab = index;
+      slides.forEach((s, i) => s.classList.toggle('active', i === index));
+      tabs.forEach((t, i) => t.classList.toggle('active', i === index));
+
+      updatePageIndicator();
+      document.getElementById('prev-btn').disabled = (index === 0);
+      document.getElementById('next-btn').disabled = (index === slides.length - 1);
+
+      if (updateHash) {
+        history.replaceState(null, '', '#t' + (index + 1));
+      }
+
+      tabs[index].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stepTab(dir) {
+      showTab(currentTab + dir);
+    }
+
+    function updatePageIndicator() {
+      const total = document.querySelectorAll('.slide').length;
+      const ind = document.getElementById('page-indicator');
+      ind.textContent = currentLang === 'en'
+        ? `Section ${currentTab + 1} of ${total}`
+        : `ഭാഗം ${currentTab + 1} / ${total}`;
+    }
+
+    /* ========================================================================
+       THEME, FONT SCALER & FULLSCREEN PRESENTATION
+       ======================================================================== */
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+
+    function changeFont(delta) {
+      fontScale = Math.min(1.4, Math.max(0.84, +(fontScale + delta).toFixed(2)));
+      document.documentElement.style.setProperty('--font-scale', fontScale);
+      document.getElementById('font-label').textContent = Math.round(fontScale * 100) + '%';
+      updateStepperOffset();
+    }
+
+    function toggleFullscreen() {
+      const btn = document.getElementById('present-btn');
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().then(() => {
+          btn.textContent = '✕ Exit';
+        }).catch(() => {});
+      } else {
+        document.exitFullscreen().then(() => {
+          btn.textContent = '▶ Present';
+        }).catch(() => {});
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const btn = document.getElementById('present-btn');
+      btn.textContent = document.fullscreenElement ? '✕ Exit' : '▶ Present';
+      updateStepperOffset();
+    });
+
+    /* ========================================================================
+       BILINGUAL SWITCHER (ENGLISH <-> MALAYALAM)
+       ======================================================================== */
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+      document.getElementById('lang-ml').classList.toggle('active', lang === 'ml');
+
+      document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+
+      updatePageIndicator();
+      renderWorkshopBench();
+      updateQuizScoreBadge();
+      updateReadinessTracker();
+
+      document.querySelectorAll('.quiz-feedback.show').forEach(fb => {
+        const isCorrect = fb.getAttribute('data-state') === 'ok';
+        if (fb.hasAttribute(`data-${lang}-ok`)) {
+          fb.textContent = fb.getAttribute(`data-${lang}-${isCorrect ? 'ok' : 'no'}`);
+        }
+      });
+
+      if (activeLightboxSource && document.getElementById('lightbox-modal').classList.contains('open')) {
+        updateLightboxCaption(activeLightboxSource);
+      }
+      updateStepperOffset();
+    }
+
+    /* ========================================================================
+       SECTION 05: INTERACTIVE WORKSHOP BENCH SIMULATOR (OHMMETER & SERIES LAMP)
+       ======================================================================== */
+    function selectBenchUnit(idx) {
+      activeBenchUnit = idx;
+      [0, 1, 2, 3, 4, 5].forEach(i => {
+        document.getElementById('u-btn-' + i).classList.toggle('active', i === idx);
+      });
+      document.getElementById('rep-C').value = '';
+      document.getElementById('rep-R').value = '';
+      document.getElementById('rep-S').value = '';
+      document.getElementById('rep-cond').value = '';
+      document.getElementById('bench-report-feedback').classList.remove('show');
+      renderWorkshopBench();
+    }
+
+    function shuffleActivePinMap() {
+      permIndex = (permIndex + 1) % pinPermutations.length;
+      document.getElementById('rep-C').value = '';
+      document.getElementById('rep-R').value = '';
+      document.getElementById('rep-S').value = '';
+      document.getElementById('rep-cond').value = '';
+      const fb = document.getElementById('bench-report-feedback');
+      fb.classList.add('show');
+      fb.style.color = 'var(--accent)';
+      fb.textContent = currentLang === 'en'
+        ? '🔀 Pin positions shuffled! Re-measure Pin 1, Pin 2, and Pin 3 to deduce the new C, R, and S terminals.'
+        : '🔀 പിന്നുകളുടെ സ്ഥാനം മാറ്റിയിരിക്കുന്നു! പുതിയ C, R, S ടെർമിനലുകൾ കണ്ടെത്താൻ വീണ്ടും അളന്നു നോക്കുക.';
+      renderWorkshopBench();
+    }
+
+    function setInstrument(mode) {
+      activeInstrument = mode;
+      document.getElementById('inst-ohm').classList.toggle('active', mode === 'ohm');
+      document.getElementById('inst-lamp').classList.toggle('active', mode === 'lamp');
+      document.getElementById('svg-group-ohm').style.display = (mode === 'ohm') ? 'block' : 'none';
+      document.getElementById('svg-group-lamp').style.display = (mode === 'lamp') ? 'block' : 'none';
+      renderWorkshopBench();
+    }
+
+    function setBenchProbe(color, target) {
+      if (color === 'red') {
+        benchRedProbe = target;
+      } else {
+        benchBlackProbe = target;
+      }
+      renderWorkshopBench();
+    }
+
+    function benchTouchPin(pin) {
+      if (benchTouchTurn === 'red') {
+        benchRedProbe = pin;
+        benchTouchTurn = 'black';
+      } else {
+        benchBlackProbe = pin;
+        benchTouchTurn = 'red';
+      }
+      renderWorkshopBench();
+    }
+
+    function mapPinToRole(pinKey) {
+      if (pinKey === 'GND') return 'GND';
+      return pinPermutations[permIndex][pinKey];
+    }
+
+    function getCanonicalRolePair(r1, r2) {
+      if (r1 === r2) return 'SAME';
+      const rank = { 'C': 1, 'R': 2, 'S': 3, 'GND': 4 };
+      const sorted = [r1, r2].sort((a, b) => rank[a] - rank[b]);
+      return sorted[0] + '-' + sorted[1];
+    }
+
+    function formatPinDisplay(pKey) {
+      if (pKey === 'GND') return currentLang === 'en' ? 'Body (GND)' : 'ബോഡി (GND)';
+      return (currentLang === 'en' ? 'Pin ' : 'പിൻ ') + pKey.replace('P', '');
+    }
+
+    function renderWorkshopBench() {
+      const unit = benchUnits[activeBenchUnit];
+      document.getElementById('bench-unit-label').textContent = currentLang === 'en' ? unit.titleEn : unit.titleMl;
+
+      ['P1', 'P2', 'P3', 'GND'].forEach(p => {
+        document.getElementById('r-btn-' + p).classList.toggle('active', benchRedProbe === p);
+        document.getElementById('b-btn-' + p).classList.toggle('active', benchBlackProbe === p);
+      });
+
+      // Update SVG Probe Wires
+      const rPt = benchCoords[benchRedProbe];
+      const bPt = benchCoords[benchBlackProbe];
+
+      document.getElementById('bench-lead-red').setAttribute('d', `M 542 268 C 420 268, 305 ${rPt.y}, ${rPt.x} ${rPt.y}`);
+      document.getElementById('bench-tip-red').setAttribute('cx', rPt.x);
+      document.getElementById('bench-tip-red').setAttribute('cy', rPt.y);
+
+      document.getElementById('bench-lead-black').setAttribute('d', `M 650 268 C 450 308, 285 ${bPt.y + 38}, ${bPt.x} ${bPt.y}`);
+      document.getElementById('bench-tip-black').setAttribute('cx', bPt.x);
+      document.getElementById('bench-tip-black').setAttribute('cy', bPt.y);
+
+      const role1 = mapPinToRole(benchRedProbe);
+      const role2 = mapPinToRole(benchBlackProbe);
+      const pairKey = getCanonicalRolePair(role1, role2);
+      const pairTitle = `${formatPinDisplay(benchRedProbe)} – ${formatPinDisplay(benchBlackProbe)}`;
+
+      // Update Digital Ohmmeter LCD
+      const ohmValEl = document.getElementById('ohm-lcd-val');
+      const ohmSubEl = document.getElementById('ohm-lcd-sub');
+      const ohmDotEl = document.getElementById('ohm-beep-dot');
+      const ohmBeepEl = document.getElementById('ohm-beep-label');
+
+      // Update Series Test Lamp Bulb & Halo
+      const lampHalo = document.getElementById('lamp-halo');
+      const lampGlass = document.getElementById('lamp-glass');
+      const lampFil = document.getElementById('lamp-filament');
+      const lampVal = document.getElementById('lamp-status-val');
+      const lampSub = document.getElementById('lamp-status-sub');
+      const leadRed = document.getElementById('bench-lead-red');
+      const leadBlk = document.getElementById('bench-lead-black');
+
+      if (pairKey === 'SAME') {
+        // Same point touched by both prods
+        ohmValEl.textContent = '0.0 Ω';
+        ohmValEl.setAttribute('fill', '#fbbf24');
+        ohmSubEl.textContent = currentLang === 'en' ? 'Probes Shorted Together' : 'പ്രോബുകൾ തമ്മിൽ തൊട്ടിരിക്കുന്നു';
+        ohmDotEl.setAttribute('fill', '#fbbf24');
+        ohmBeepEl.textContent = currentLang === 'en' ? 'Continuity Buzzer: BEEP (0.0 Ω)' : 'ബസർ: BEEP (0.0 Ω)';
+        ohmBeepEl.setAttribute('fill', '#fbbf24');
+
+        applyLampVisuals('full',
+          currentLang === 'en' ? 'FULL BRIGHT (100%)' : 'പൂർണ്ണ പ്രകാശം (100%)',
+          currentLang === 'en' ? 'Direct Test Prod Check OK' : 'ടെസ്റ്റ് ലാമ്പ് പരിശോധന ശരി');
+      } else {
+        const oRes = unit.ohm[pairKey];
+        ohmValEl.textContent = oRes.val;
+        ohmSubEl.textContent = pairTitle;
+
+        if (oRes.beep) {
+          ohmValEl.setAttribute('fill', '#f87171');
+          ohmDotEl.setAttribute('fill', '#f87171');
+          ohmBeepEl.textContent = currentLang === 'en' ? 'Continuity Buzzer: BEEP! (Short/Gnd)' : 'ബസർ: BEEP! (ഷോർട്ട് / ഗ്രൗണ്ട്)';
+          ohmBeepEl.setAttribute('fill', '#f87171');
+        } else if (oRes.val === 'OL') {
+          ohmValEl.setAttribute('fill', '#38bdf8');
+          ohmDotEl.setAttribute('fill', '#334155');
+          ohmBeepEl.textContent = currentLang === 'en' ? 'Continuity Buzzer: OFF (Open / ∞)' : 'ബസർ: OFF (ഓപ്പൺ / ∞)';
+          ohmBeepEl.setAttribute('fill', '#94a3b8');
+        } else {
+          ohmValEl.setAttribute('fill', '#34d399');
+          ohmDotEl.setAttribute('fill', '#334155');
+          ohmBeepEl.textContent = currentLang === 'en' ? 'Continuity Buzzer: OFF (Normal Ω)' : 'ബസർ: OFF (സാധാരണ പ്രതിരോധം)';
+          ohmBeepEl.setAttribute('fill', '#94a3b8');
+        }
+
+        const lRes = unit.lamp[pairKey];
+        applyLampVisuals(lRes.level,
+          currentLang === 'en' ? lRes.labelEn : lRes.labelMl,
+          currentLang === 'en' ? lRes.subEn : lRes.subMl);
+      }
+
+      function applyLampVisuals(level, mainTxt, subTxt) {
+        lampVal.textContent = mainTxt;
+        lampSub.textContent = subTxt;
+
+        if (activeInstrument === 'lamp' && level !== 'off') {
+          leadRed.classList.add('flow-active');
+          leadBlk.classList.add('flow-active');
+        } else {
+          leadRed.classList.remove('flow-active');
+          leadBlk.classList.remove('flow-active');
+        }
+
+        if (level === 'full') {
+          lampHalo.setAttribute('fill', 'rgba(253, 224, 71, 0.36)');
+          lampGlass.setAttribute('fill', 'rgba(253, 224, 71, 0.88)');
+          lampFil.setAttribute('stroke', '#ffffff');
+          lampVal.setAttribute('fill', '#fde047');
+        } else if (level === 'bright') {
+          lampHalo.setAttribute('fill', 'rgba(251, 191, 36, 0.24)');
+          lampGlass.setAttribute('fill', 'rgba(251, 191, 36, 0.65)');
+          lampFil.setAttribute('stroke', '#fef08a');
+          lampVal.setAttribute('fill', '#fbbf24');
+        } else if (level === 'dim') {
+          lampHalo.setAttribute('fill', 'rgba(245, 158, 11, 0.14)');
+          lampGlass.setAttribute('fill', 'rgba(245, 158, 11, 0.36)');
+          lampFil.setAttribute('stroke', '#fbbf24');
+          lampVal.setAttribute('fill', '#38bdf8');
+        } else if (level === 'verydim') {
+          lampHalo.setAttribute('fill', 'rgba(217, 119, 6, 0.08)');
+          lampGlass.setAttribute('fill', 'rgba(217, 119, 6, 0.20)');
+          lampFil.setAttribute('stroke', '#f59e0b');
+          lampVal.setAttribute('fill', '#34d399');
+        } else if (level === 'faint') {
+          lampHalo.setAttribute('fill', 'rgba(180, 83, 9, 0.04)');
+          lampGlass.setAttribute('fill', 'rgba(180, 83, 9, 0.12)');
+          lampFil.setAttribute('stroke', '#d97706');
+          lampVal.setAttribute('fill', '#9aa6b2');
+        } else {
+          lampHalo.setAttribute('fill', 'rgba(0,0,0,0)');
+          lampGlass.setAttribute('fill', '#0f172a');
+          lampFil.setAttribute('stroke', '#475569');
+          lampVal.setAttribute('fill', '#94a3b8');
+        }
+      }
+    }
+
+    function verifyWorkshopReport() {
+      const unit = benchUnits[activeBenchUnit];
+      const perm = pinPermutations[permIndex];
+
+      // Determine true pin for C, R, S
+      const trueC = Object.keys(perm).find(k => perm[k] === 'C');
+      const trueR = Object.keys(perm).find(k => perm[k] === 'R');
+      const trueS = Object.keys(perm).find(k => perm[k] === 'S');
+
+      const userC = document.getElementById('rep-C').value;
+      const userR = document.getElementById('rep-R').value;
+      const userS = document.getElementById('rep-S').value;
+      const userCond = document.getElementById('rep-cond').value;
+
+      const fb = document.getElementById('bench-report-feedback');
+      fb.classList.add('show');
+
+      if (!userC || !userR || !userS || !userCond) {
+        fb.style.color = 'var(--warn)';
+        fb.textContent = currentLang === 'en'
+          ? '⚠ Please select values for Common (C), Running (R), Starting (S), and Compressor Condition before verifying.'
+          : '⚠ പരിശോധിക്കുന്നതിന് മുമ്പ് Common (C), Running (R), Starting (S), Condition എന്നിവയെല്ലാം തിരഞ്ഞെടുക്കുക.';
+        return;
+      }
+
+      let isPinsOk = false;
+      if (unit.cond === 'open_common') {
+        isPinsOk = (userC === 'NA' && userR === 'NA' && userS === 'NA');
+      } else if (unit.cond === 'open_start') {
+        // C and R can be deduced because C-R is intact, while S is open
+        isPinsOk = ((userC === trueC && userR === trueR) || (userC === trueR && userR === trueC)) && (userS === trueS || userS === 'NA');
+      } else {
+        isPinsOk = (userC === trueC && userR === trueR && userS === trueS);
+      }
+
+      const isCondOk = (userCond === unit.cond);
+
+      if (isPinsOk && isCondOk) {
+        unitReportsVerified[activeBenchUnit] = true;
+        fb.style.color = 'var(--accent-2)';
+        fb.textContent = currentLang === 'en'
+          ? `✓ Excellent Workshop Diagnosis! Unit #${activeBenchUnit + 1} verified accurately.`
+          : `✓ മികച്ച കണ്ടെത്തൽ! യൂണിറ്റ് #${activeBenchUnit + 1} കൃത്യമായി പരിശോധിച്ചു.`;
+      } else {
+        fb.style.color = 'var(--danger)';
+        if (!isCondOk) {
+          fb.textContent = currentLang === 'en'
+            ? '✕ Condition mismatch: Check Body Ground (GND) and all 3 pin pairs (1–2, 2–3, 1–3) carefully before diagnosing.'
+            : '✕ അവസ്ഥ തെറ്റാണ്: ബോഡി ഗ്രൗണ്ടും (GND) മൂന്ന് ജോഡി പിന്നുകളും വീണ്ടും ശ്രദ്ധാപൂർവ്വം അളന്നു നോക്കുക.';
+        } else {
+          fb.textContent = currentLang === 'en'
+            ? '✕ Terminal assignment mismatch: Remember—Highest Ω / Dimmest pair = S–R, so the opposite pin is Common (C). From C, Lower Ω / Brighter = R.'
+            : '✕ ടെർമിനൽ തിരഞ്ഞെടുത്തത് തെറ്റാണ്: ഏറ്റവും ഉയർന്ന പ്രതിരോധം / മങ്ങിയ പ്രകാശം ലഭിക്കുന്ന ജോഡിക്ക് എതിർവശത്തുള്ള പിന്നാണ് Common (C).';
+        }
+      }
+
+      const solvedCount = Object.values(unitReportsVerified).filter(Boolean).length;
+      document.getElementById('sim-bench-badge').textContent = currentLang === 'en'
+        ? `Reports Verified: ${solvedCount} / 6`
+        : `പരിശോധിച്ചവ: ${solvedCount} / 6`;
+      updateReadinessTracker();
+    }
+
+    /* ========================================================================
+       SECTION 06: SELF-CHECK QUIZ, ORAL VIVA & MASTERY TRACKER
+       ======================================================================== */
+    function checkAns(btn, isCorrect, feedbackId) {
+      const card = btn.closest('[data-q]');
+      const qNum = card.getAttribute('data-q');
+
+      card.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+      btn.classList.add(isCorrect ? 'correct' : 'wrong');
+
+      quizAnswered[qNum] = isCorrect;
+      updateQuizScoreBadge();
+
+      const fb = document.getElementById(feedbackId);
+      fb.setAttribute('data-state', isCorrect ? 'ok' : 'no');
+      fb.style.color = isCorrect ? 'var(--accent-2)' : 'var(--danger)';
+      fb.textContent = fb.getAttribute(`data-${currentLang}-${isCorrect ? 'ok' : 'no'}`);
+      fb.classList.add('show');
+    }
+
+    function updateQuizScoreBadge() {
+      const correctCount = Object.values(quizAnswered).filter(Boolean).length;
+      const badge = document.getElementById('quiz-score-badge');
+      badge.textContent = currentLang === 'en'
+        ? `MCQ Score: ${correctCount} / 6`
+        : `MCQ സ്കോർ: ${correctCount} / 6`;
+      updateReadinessTracker();
+    }
+
+    function resetQuiz() {
+      for (const key in quizAnswered) {
+        delete quizAnswered[key];
+      }
+      document.querySelectorAll('[data-q] .quiz-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+      document.querySelectorAll('[data-q] .quiz-feedback').forEach(fb => {
+        fb.classList.remove('show');
+        fb.textContent = '';
+      });
+      updateQuizScoreBadge();
+    }
+
+    function toggleViva(num, btn) {
+      const ans = document.getElementById('viva-ans-' + num);
+      const isOpen = ans.classList.toggle('open');
+      vivaOpened[num] = true;
+
+      btn.textContent = isOpen
+        ? (currentLang === 'en' ? '🙈 Hide Answer' : '🙈 ഉത്തരം മറയ്ക്കുക')
+        : (currentLang === 'en' ? '👁 Reveal Instructor Answer' : '👁 ഉത്തരം കാണുക');
+
+      const count = Object.keys(vivaOpened).length;
+      document.getElementById('viva-badge').textContent = currentLang === 'en'
+        ? `Reviewed: ${count} / 6`
+        : `പരിശോധിച്ചത്: ${count} / 6`;
+      updateReadinessTracker();
+    }
+
+    function updateReadinessTracker() {
+      // Total 18 checkpoints: 6 Workshop Bench Units + 6 MCQs + 6 Viva Cards
+      const unitsDone = Object.values(unitReportsVerified).filter(Boolean).length;
+      const mcqDone = Object.values(quizAnswered).filter(Boolean).length;
+      const vivaDone = Object.keys(vivaOpened).length;
+
+      const pct = Math.round(((unitsDone + mcqDone + vivaDone) / 18) * 100);
+      const fill = document.getElementById('readiness-fill');
+      const label = document.getElementById('readiness-label');
+      if (fill) fill.style.width = pct + '%';
+      if (label) {
+        label.textContent = currentLang === 'en'
+          ? `${pct}% Complete`
+          : `${pct}% പൂർത്തിയായി`;
+      }
+    }
+
+    /* ========================================================================
+       CLICK-TO-ZOOM LIGHTBOX VIEWER
+       ======================================================================== */
+    function openLightboxFromCard(btn) {
+      const target = btn.parentElement.querySelector('.zoomable');
+      if (target) openLightbox(target);
+    }
+
+    function openLightbox(element) {
+      const modal = document.getElementById('lightbox-modal');
+      const stage = document.getElementById('lightbox-stage');
+      activeLightboxSource = element;
+
+      stage.innerHTML = '';
+      const clone = element.cloneNode(true);
+      clone.classList.remove('zoomable');
+      clone.removeAttribute('id');
+      clone.style.width = '100%';
+      clone.style.maxHeight = '74vh';
+      clone.style.objectFit = 'contain';
+      stage.appendChild(clone);
+
+      resetLightboxZoom();
+      updateLightboxCaption(element);
+
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateLightboxCaption(element) {
+      const captionEl = document.getElementById('lightbox-caption');
+      const capEn = element.getAttribute('data-caption-en');
+      const capMl = element.getAttribute('data-caption-ml');
+      const fallback = element.getAttribute('aria-label') || element.getAttribute('alt') || '';
+      captionEl.textContent = (currentLang === 'ml' && capMl) ? capMl : (capEn || fallback);
+    }
+
+    function adjustLightboxZoom(delta) {
+      lightboxZoom = Math.min(2.5, Math.max(0.75, +(lightboxZoom + delta).toFixed(2)));
+      applyLightboxZoom();
+    }
+
+    function resetLightboxZoom() {
+      lightboxZoom = 1.0;
+      applyLightboxZoom();
+    }
+
+    function applyLightboxZoom() {
+      document.getElementById('lightbox-stage').style.transform = `scale(${lightboxZoom})`;
+      document.getElementById('lightbox-zoom-label').textContent = Math.round(lightboxZoom * 100) + '%';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.remove('open');
+      document.body.style.overflow = '';
+      activeLightboxSource = null;
+    }
+
+    function handleLightboxBackdrop(event) {
+      if (event.target.id === 'lightbox-modal' || event.target.id === 'lightbox-viewport') {
+        closeLightbox();
+      }
+    }
+
+    /* ========================================================================
+       INITIALIZATION & HASH ROUTING
+       ======================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      updateStepperOffset();
+      window.addEventListener('resize', updateStepperOffset);
+
+      const hashMatch = window.location.hash.match(/^#t([1-6])$/);
+      const initialIndex = hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0;
+      showTab(initialIndex, false);
+
+      renderWorkshopBench();
+      updateReadinessTracker();
+
+      document.querySelectorAll('.zoomable').forEach(el => {
+        el.addEventListener('click', () => openLightbox(el));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && document.getElementById('lightbox-modal').classList.contains('open')) {
+          closeLightbox();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
